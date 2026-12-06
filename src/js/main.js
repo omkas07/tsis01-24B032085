@@ -167,6 +167,14 @@
     var status = document.getElementById('cf-status');
 
     fields.forEach(function (input) {
+      // Re-check an invalid field while typing, so its error clears before the
+      // visitor reaches the button; clearing it on blur moved the button away
+      // from under the mouse and the click on Send was lost.
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          checkField(input);
+        }
+      });
       input.addEventListener('blur', function () {
         if (input.value) {
           checkField(input);
