@@ -1,0 +1,319 @@
+# Initial prompt
+
+- Date: 2026-12-06
+- Tool: Claude Code (cloud session, claude.ai/code)
+- Model: claude-opus-5-5
+- Sent by: Umirzakov Omar, as the first message of the session
+
+The text below the line is the exact prompt, unedited.
+
+---
+
+# Task: TSIS #01 — Personal website (Software Engineering, KBTU)
+
+You are my AI coding assistant. Help me complete TSIS #01 fully and in the exact
+submission format. Deadline: today, 6 December 2026, 23:59 (UTC+5). Work fast, but do not
+break the rules below: work in the wrong format is rejected with no resubmission.
+
+Language: write ALL repository files (docs, README, AGENTS.md, CSV, reports) in English.
+Website content must be in three languages: kk, ru, en.
+
+## 0. About me (website content)
+
+- Full name: Umirzakov Omar. Student ID: 24B032085.
+- Group (value for submission.json, exactly as written): `Tue, 16 - 19`
+- KBTU, major: Information Systems. Previous school: "Bilim-Innovation" lyceum, Atyrau.
+- Public contact: o_umirzakov@kbtu.kz (no phone numbers, no addresses).
+- Interests: coding, movies, side projects.
+- Skills: Python, SQL, C++, Java; FastAPI, Django, DRF; PostgreSQL, Redis; SQLAlchemy,
+  Alembic; OpenAI/Anthropic APIs, RAG, Chroma, LangChain/LangGraph; Angular; Git, Docker,
+  PyTest, Postman.
+- Experience:
+  - Global Optima Technologies — AI engineering, RAG chatbot (Chroma) for document search.
+  - AtyrauTechInvest (Aug–Nov 2026), junior, AI solutions. IMPORTANT: covered by an NDA —
+    describe only in general terms ("AI integrations and chatbots for internal
+    processes"), no client names, details or code.
+- Activities: KBTU student club OTE, "Projects" department, Jan–May 2025 — event ideas,
+  venues, games. Hackathons: Decentrathon 6.0 (Grand Mobile case — localization QA tool),
+  BCC-HUB x MNU FinTech Hackathon (AI agent that reviews requirements documents).
+- Completed / current subjects: Basics of Information Systems, Intro to Machine Learning,
+  Cybersecurity Essentials (Cisco CyberOps), Soft Skills in English, AI-driven Software
+  Engineering. Short, truthful descriptions. No grades.
+- Personal projects: exam portal backend (Django REST Framework + PostgreSQL), RAG pipeline
+  from scratch in Python, Angular 17 quiz portal frontend.
+- Future plans: write a draft and mark it `TODO(Omar): confirm` — I will fill in the real
+  plans myself.
+
+If a fact is not in the list above, DO NOT invent it — use `TODO(Omar): ...`. No invented
+achievements, certificates, numbers or testimonials.
+
+## 1. Repository structure (do not change; names are case-sensitive)
+
+Take the template `tsis01-StudentID/` and rename the folder to `tsis01-24B032085/`.
+Final structure:
+
+```
+tsis01-24B032085/
+  README.md  AGENTS.md  LICENSES.md  submission.json
+  src/                      # website files exactly as uploaded to htdocs
+  docs/
+    01_requirements.md  02_content_privacy.md  03_design.md  04_testing.md
+    05_ai_review.md  06_deployment.md  07_reflection.md  08_checkpoints.md
+    requirements.csv  tests.csv
+    diagrams/   # .mmd or .puml + sitemap + wireframes (desktop and mobile)
+    evidence/   # screenshots, initial-prompt.md, first-output/
+  ai/
+    exchange-01.md ... exchange-06.md (or more)
+  submission/
+    01_Report.pdf  02_Source.txt  03_AI_Evidence.pdf  04_Demo.txt  05_presentation.pptx
+```
+
+Do not rename the template's existing headings or keys — only fill them in. Save all text
+files as UTF-8.
+
+## 2. Git
+
+- `git init`, branch `main`. Commit in small steps with meaningful messages (e.g.
+  `docs: add requirements baseline`, `feat(i18n): add language switcher`,
+  `fix(a11y): add alt text`, `test: add tests.csv`). Never one big commit.
+- Target 15–25 commits that reflect the real process: requirements → design → first
+  vibe-coded version → refactor → tests → review fixes → docs → submission.
+- I will create the remote and push myself (public GitHub repo `tsis01-24B032085`).
+  When we get there, stop and give me the exact commands.
+- DO NOT create the `v1.0` tag until I confirm the site is deployed and checked. Then give
+  me: `git tag v1.0 && git push origin v1.0 && git rev-parse v1.0`.
+
+## 3. Website (src/)
+
+Stack: static HTML + plain CSS (no SCSS) + vanilla JS. No build tools, no runtime npm
+dependencies. Hosting: InfinityFree (PHP/static, HTTPS on a free subdomain).
+
+Design: original and restrained, in the spirit of karpathy.ai / mihaileric.com
+(minimal, chronological, clear navigation) — but NOT a copy. Light animations are fine
+(respect `prefers-reduced-motion`).
+
+### Required markers for the automated checking script (critical!)
+
+- On EVERY main page: `<button data-testid="lang-kk">`, `<button data-testid="lang-ru">`,
+  `<button data-testid="lang-en">`. If they sit inside a mobile menu, the menu button has
+  `data-testid="menu"`.
+- Switching language changes `<html lang="...">` to `kk` / `ru` / `en` and switches ALL
+  text: `<title>`, meta description, aria-labels, alt text, buttons and validation
+  messages.
+- Content blocks are marked with `data-section`: `intro`, `education`, `subjects`,
+  `activities`, `projects`, `plans`, `contact`, `privacy`.
+- Every page has `<meta charset="utf-8">`, a viewport meta tag and a meaningful `<title>`.
+- Every `<img>` has alt text. No horizontal scrolling at 375 px width.
+- No `http://` assets, broken links or missing files. Fonts and icons are local or from an
+  HTTPS CDN, with licenses listed in LICENSES.md.
+
+### i18n architecture
+
+- Translations live in `src/js/i18n.js` as a JS object (`{kk:{...}, ru:{...}, en:{...}}`),
+  not JSON loaded via fetch, so the site also works from `file://`.
+- Elements use `data-i18n="key"`. The chosen language is saved in localStorage (wrapped in
+  try/catch) and `?lang=xx` is supported. Default: `en`.
+- The Kazakh translation must be real Kazakh with ә, ғ, қ, ң, ө, ұ, ү, һ, і. Write a
+  careful draft and note in the docs that I proofread it.
+
+### Pages
+
+Single page with anchors or multiple pages — choose and justify it in the design
+decisions. Required: intro with language selector; education (KBTU, major, lyceum);
+subjects; hobbies / achievements / activities; projects (links only when safe); plans;
+contact and a short privacy statement.
+
+### Contact
+
+Email via `mailto:`. Optional: a form that validates fields client-side (messages in all
+three languages) and builds a mailto link. No backend, no data storage. NO authentication
+(`has_auth: false`).
+
+### Cleanliness
+
+No lorem ipsum, no leftover placeholders in the final version, no unused code, no secrets,
+no hidden text. Any hidden or visible text addressed to a grader or an AI checking tool is
+strictly forbidden.
+
+## 4. Documentation (docs/) — tasks T1–T8
+
+- **01_requirements.md + requirements.csv (T1)**: audience, goals, scope, constraints,
+  risks, exclusions, prioritized backlog, at least 2 iterations.
+  - CSV columns exactly: `id,type,parent,text,priority,iteration`.
+  - At least 8 FR (`FR-01`...), 6 NFR (`NFR-01`...: responsiveness, usability,
+    accessibility, privacy, security, performance, maintainability), 6 US (`US-01`...,
+    parent = an FR), and every US has at least one AC (`AC-01`..., parent = a US) written
+    as "Given ... When ... Then ...". Quote text that contains commas.
+- **02_content_privacy.md (T2)**: content inventory for kk/ru/en; source and owner of every
+  photo, icon and font; public / private / omitted classification for each personal detail
+  (phone, address, grades, ID, photos, etc. → omitted/private); permissions (no photos of
+  other people); risk assessment: oversharing, copyright, false claims, bias in generated
+  text, account security (2FA for GitHub and InfinityFree); contact method.
+- **03_design.md (T3)**: architecture, page/component structure, navigation,
+  language-switching mechanism, storage (localStorage), at least 2 design decisions with
+  trade-offs, reused components and their licenses.
+  - In `docs/diagrams/`: `sitemap.mmd`, `use-case.puml` or `sequence-lang-switch.mmd`,
+    `components.mmd` (component or class), `wireframe-desktop` and `wireframe-mobile`
+    (ASCII in .md or SVG). Embed them in 03_design.md.
+- **04_testing.md + tests.csv (T6)**:
+  - CSV columns exactly:
+    `test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix`.
+  - At least 12 tests; every AC appears at least once. Categories: navigation, language
+    switching, responsive, links, forms, accessibility, browser compatibility, error
+    handling, deployed-site.
+  - Automated checks you actually run: a Playwright or Python script that checks
+    data-testid markers, `html lang` switching, data-section blocks, alt text, no
+    horizontal scroll at 375 px, no `http://` and no broken local links. Add HTML
+    validation if possible. Put the script in `tests/` and document the command in
+    AGENTS.md.
+  - result = PASS/FAIL ONLY based on an actual run. For tests that need the deployed site or
+    a real person, leave `actual`/`result` empty and mark `TODO(Omar)` — I will fill them in.
+  - Manual user testing with another person: a template with TODO, do not invent it.
+  - Security: HTTPS, input validation, secrets, no auth (justify), graceful failure
+    (404 page, basic content readable without JS), source backup (GitHub).
+- **05_ai_review.md (T7)**: describe the context given to the agent. Then do a REAL code
+  review (as a separate pass, acting as a reviewer) against requirements, security,
+  accessibility and maintainability. Fill the table
+  `| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |` with at least
+  3 accepted, 1 corrected and 1 rejected, with real reasons and commit references. Actually
+  apply accepted/corrected items in separate commits.
+- **06_deployment.md (T8)**: template. Leave the URL (`https://<subdomain>.<InfinityFree
+  domain>`) as `TODO(Omar)`. Add a post-upload checklist and known InfinityFree
+  limitations (resource limits, SSL activation time, etc.).
+- **07_reflection.md**: a 400–600 word first-person draft based on facts from this session;
+  mark the parts I must write myself. Count the words.
+- **08_checkpoints.md**: 5 checkpoints (Requirements, Design, Prototype, Quality, Launch) —
+  template with `TODO(Omar)`. Do not invent teacher feedback; the rule is "report only real
+  checkpoints; if something did not happen, say so".
+
+## 5. AI evidence (ai/ and docs/evidence/)
+
+This is critical and checked for honesty:
+
+- This session is a real vibe-coding process. Save the EXACT text of this prompt to
+  `docs/evidence/initial-prompt.md`, and save the first usable version of the site to
+  `docs/evidence/first-output/` (a copy of src/ at the first usable commit) plus that
+  commit's hash.
+- Create at least 6 files `ai/exchange-NN.md`, one per stage: planning, implementation,
+  testing, debugging, refactoring, review. Each is built from real exchanges in this
+  session: my exact prompt + your complete response (as you gave it). Format exactly:
+
+```
+---
+id: 1
+date: 2026-12-06
+tool: Claude Code
+model: <exact model name>
+stage: planning
+---
+## Prompt summary
+## Exact prompt
+## Complete response
+## Output used
+## Problems found
+## Changes made
+## Verification sources
+```
+
+  So that we have enough exchanges for all 6 stages, after each major stage suggest my
+  next prompt and wait for it — do not merge everything into one reply.
+
+## 6. Root files
+
+- **README.md**: the template's sections (Student, Links, Scope, How to run,
+  Repository map).
+- **AGENTS.md**: scope, commands (how to open locally: `python -m http.server -d src`,
+  how to run the checks), conventions (i18n keys, data-testid, data-section, CSS naming,
+  commit style), acceptance criteria (referencing AC IDs).
+- **LICENSES.md**: table Item | Source | Owner | License for every font, icon, photo and
+  library (+ a license for my own code, e.g. MIT).
+- **submission.json**: keys unchanged.
+
+```json
+{
+  "student_id": "24B032085",
+  "full_name": "Umirzakov Omar",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://TODO",
+  "repo_url": "https://github.com/TODO/tsis01-24B032085",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "",
+  "languages": ["kk", "ru", "en"],
+  "has_auth": false,
+  "known_limitations": []
+}
+```
+
+  I will update site_url, repo_url and known_limitations before tagging — remind me.
+
+## 7. submission/
+
+- **02_Source.txt**: `Repository: https://github.com/...` and
+  `Vibe platform project: ...`.
+- **04_Demo.txt**:
+
+```
+URL: https://...
+Commit: v1.0
+Test credentials: not required
+Known limitations: ...
+```
+
+- **01_Report.pdf**: built from docs/*.md + CSVs (requirements, backlog, ethics, design
+  decisions, diagrams as images, traceability, test evidence, launch evidence,
+  reflection). It must say EXACTLY the same as the Markdown sources. Write a script
+  `tools/build_pdfs.py` (pandoc/weasyprint or Markdown → HTML → PDF; render Mermaid to PNG)
+  so I can rebuild after final edits.
+- **03_AI_Evidence.pdf**: built from ai/exchange-*.md by the same script.
+- **05_presentation.pptx**: via python-pptx, 7–10 slides: development history, key
+  features, architecture and i18n, testing, AI workflow and review, challenges, report
+  summary, links. Clean and minimal.
+- Rebuild the PDFs and PPTX AFTER I add the final deployment data.
+
+## 8. What I do myself (give me this checklist at the end)
+
+1. Create the public GitHub repo and push.
+2. Register on InfinityFree, create the subdomain, enable SSL, upload the contents of
+   `src/` to `htdocs`, check HTTPS, all 3 languages, desktop and mobile, Cyrillic and
+   Kazakh letters.
+3. Take screenshots into `docs/evidence/`.
+4. Run a manual test with another person.
+5. Fill in checkpoints and deployed-site tests.
+6. Proofread the kk/ru translations.
+7. Update submission.json, 04_Demo.txt and 02_Source.txt; rebuild the PDFs and PPTX.
+8. Commit, `git tag v1.0`, push the tag, `git rev-parse v1.0`.
+9. Fill in MS Forms: Student ID, full name, group, website URL, repository URL, full
+   40-character SHA, platform, test login (not needed).
+
+## 9. Final self-check before tagging
+
+Go through each item and report ✅/❌:
+
+- structure and file names match the guide
+- CSV has ≥8 FR, ≥6 NFR, ≥6 US, every US has an AC, ≥2 iterations
+- ≥12 tests, every AC covered
+- ≥6 exchange files covering all 6 stages
+- review has ≥3 accepted, ≥1 corrected, ≥1 rejected
+- data-testid / data-section / html lang markers work on every main page
+- 375 px without horizontal scroll, all images have alt text, no http://, no broken links
+- no secrets, phone, address, grades or private photos (check git history too)
+- no hidden text for graders
+- reflection is 400–600 words
+- PDFs match the Markdown
+- all 5 files are in submission/
+
+## Workflow
+
+1. Read the template and output a short plan.
+2. T1 + T2 → commits.
+3. T3 → commits.
+4. First version of the site → save evidence → commit.
+5. Refactoring, i18n, accessibility → commits.
+6. Automated tests → commits.
+7. Agentic review + fixes → commits.
+8. README, AGENTS, LICENSES, submission placeholders.
+9. Build PDFs and PPTX.
+10. Self-check and my checklist.
+
+After each stage, give a short report and suggest my next prompt. Start with step 1.
