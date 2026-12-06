@@ -1,0 +1,13 @@
+{
+  "name": "tsis01-site-checks",
+  "private": true,
+  "description": "Automated checks for src/ (test-time only; nothing here is deployed).",
+  "scripts": {
+    "check": "node check_site.mjs",
+    "validate": "html-validate ../src/index.html ../src/404.html"
+  },
+  "devDependencies": {
+    "html-validate": "^9.7.2",
+    "playwright": "^1.40.0"
+  }
+}
