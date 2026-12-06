@@ -498,22 +498,27 @@ await check('C-28', 'Reduced motion: no animation or smooth scrolling when prefe
   return { ok: r.anim === 'none' && r.scroll === 'auto' && anim !== 'none', detail: `reduce: animation=${r.anim}, scroll=${r.scroll}; no-preference: animation=${anim}` };
 });
 
-await check('C-29', 'Header: logo, name, nav links, language and menu buttons do not overlap at 1280, 1024, 960 and 768 px', async () => {
+await check('C-29', 'Header: logo, name, nav links, language and menu buttons do not overlap at 1280, 1024, 960 and 768 px in kk, ru and en', async () => {
   const problems = [];
   for (const width of [1280, 1024, 960, 768]) {
     const { context, page } = await openPage({ viewport: { width, height: 800 } });
     await page.goto(base + '/');
-    // Compare the visible pieces, not the flex items: a shrunk .brand box can hide text that overflows it.
-    const boxes = await page.evaluate(() => [...document.querySelectorAll('.brand__mark, .brand__name, .nav__link, .lang-switch__btn, .menu-btn')]
-      .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden')
-      .map((el) => { const r = el.getBoundingClientRect(); return { n: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
-    for (let i = 0; i < boxes.length; i++) {
-      for (let j = i + 1; j < boxes.length; j++) {
-        const a = boxes[i]; const b = boxes[j];
-        if (a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) problems.push(`${width}px: "${a.n}" overlaps "${b.n}"`);
+    for (const lang of LANGS) {
+      await page.click(`[data-testid="lang-${lang}"]`);
+      // Compare the visible pieces, not the flex items: a shrunk .brand box can hide text that overflows it.
+      const boxes = await page.evaluate(() => [...document.querySelectorAll('.brand__mark, .brand__name, .nav__link, .lang-switch__btn, .menu-btn')]
+        .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden')
+        .map((el) => { const r = el.getBoundingClientRect(); return { n: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
+      const vw = await page.evaluate(() => document.documentElement.clientWidth);
+      boxes.forEach((a) => { if (a.r > vw + 1) problems.push(`${width}px ${lang}: "${a.n}" outside viewport`); });
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i]; const b = boxes[j];
+          if (a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) problems.push(`${width}px ${lang}: "${a.n}" overlaps "${b.n}"`);
+        }
       }
+      if (lang === 'kk') await page.screenshot({ path: join(SHOTS, `header-${width}-kk.png`), clip: { x: 0, y: 0, width, height: 80 } });
     }
-    await page.screenshot({ path: join(SHOTS, `header-${width}.png`), clip: { x: 0, y: 0, width, height: 80 } });
     await context.close();
   }
   return { ok: problems.length === 0, detail: problems.join('; ') };
