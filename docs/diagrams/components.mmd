@@ -1,7 +1,7 @@
 %% Component diagram: static site, no server-side code.
 flowchart TB
     subgraph Hosting["InfinityFree (HTTPS, static files in htdocs)"]
-        htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404"]
+        htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404,<br/>security headers"]
         subgraph Pages["Pages"]
             index["index.html<br/>semantic sections, English fallback text,<br/>data-i18n / data-section / data-testid"]
             notfound["404.html<br/>error page, same header and switcher"]
@@ -11,7 +11,7 @@ flowchart TB
             main["main.js<br/>language module · menu module · contact form module"]
         end
         css["css/style.css<br/>layout, themes, reduced motion"]
-        img["img/monogram.svg<br/>favicon and header mark"]
+        img["img/monogram.png<br/>favicon and header mark<br/>(rendered from tools/assets/monogram.svg)"]
     end
 
     storage[("Visitor's browser: localStorage<br/>key: lang")]

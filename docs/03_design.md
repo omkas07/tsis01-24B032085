@@ -25,11 +25,11 @@ flowchart TD
     lang -.-> notfound
 ```
 
-### Desktop wireframe
+### Desktop wireframe (≥ 960 px)
 
 Source: [`diagrams/wireframe-desktop.md`](diagrams/wireframe-desktop.md)
 
-Low-fidelity layout of `index.html`. One centred column, max width about 46 rem; the header sticks to the top while scrolling.
+Low-fidelity layout of `index.html`. One centred content column, max width about 46 rem; the header is wider (72 rem) and sticks to the top while scrolling. Between 720 and 959 px the layout is the same, but the section links fold into the menu as on mobile.
 
 ```text
 +--------------------------------------------------------------------------------+
@@ -86,7 +86,7 @@ Low-fidelity layout of `index.html`. One centred column, max width about 46 rem;
 +--------------------------------------------------------------------------------+
 ```
 
-### Mobile wireframe
+### Mobile wireframe (375 px)
 
 Source: [`diagrams/wireframe-mobile.md`](diagrams/wireframe-mobile.md)
 
@@ -192,7 +192,7 @@ Source: [`diagrams/components.mmd`](diagrams/components.mmd)
 %% Component diagram: static site, no server-side code.
 flowchart TB
     subgraph Hosting["InfinityFree (HTTPS, static files in htdocs)"]
-        htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404"]
+        htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404,<br/>security headers"]
         subgraph Pages["Pages"]
             index["index.html<br/>semantic sections, English fallback text,<br/>data-i18n / data-section / data-testid"]
             notfound["404.html<br/>error page, same header and switcher"]
@@ -202,7 +202,7 @@ flowchart TB
             main["main.js<br/>language module · menu module · contact form module"]
         end
         css["css/style.css<br/>layout, themes, reduced motion"]
-        img["img/monogram.svg<br/>favicon and header mark"]
+        img["img/monogram.png<br/>favicon and header mark<br/>(rendered from tools/assets/monogram.svg)"]
     end
 
     storage[("Visitor's browser: localStorage<br/>key: lang")]
@@ -230,11 +230,11 @@ The site is static: browsers receive files exactly as they are stored in `src/`.
 src/
   index.html          single main page, 8 sections, English text in the markup
   404.html            error page (same header and language switcher)
-  .htaccess           HTTPS redirect and ErrorDocument 404 (Apache on InfinityFree)
+  .htaccess           HTTPS redirect, ErrorDocument 404, security headers (Apache on InfinityFree)
   css/style.css       one stylesheet: tokens, layout, components, utilities
   js/i18n.js          window.I18N = { kk: {...}, ru: {...}, en: {...} }
   js/main.js          language, menu and contact-form modules (vanilla JS, IIFE)
-  img/monogram.svg    own "OU" mark, also the favicon
+  img/monogram.png    own "OU" mark, also the favicon (rendered from tools/assets/monogram.svg)
 ```
 
 **Page structure (`index.html`):** `header` (skip link, monogram, site name, `nav`, language buttons, menu button) → `main` with eight `section` elements in fixed order → `footer`. Every section has an `id` for its anchor, a `data-section` value for the checker, an `aria-labelledby` pointing at its `h2`, and only one `h1` on the page.
@@ -256,8 +256,8 @@ src/
 
 ## Navigation
 
-- **Header:** sticky at the top. On wide screens (≥ 720 px) it shows links to sections 2–7: Education, Subjects, Activities, Projects, Plans, Contact. The intro is the top of the page, and the privacy link sits in the footer and in the contact section.
-- **Mobile menu:** below 720 px the section links collapse behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The menu closes after a link is chosen, when Escape is pressed, or when the window grows past the breakpoint.
+- **Header:** sticky at the top, with its own wider container (72 rem) so the name, links and language buttons fit. On wide screens (≥ 960 px) it shows links to sections 2–7: Education, Subjects, Activities, Projects, Plans, Contact. The intro is the top of the page, and the privacy link sits in the footer and in the contact section.
+- **Menu:** below 960 px the section links collapse behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The menu closes after a link is chosen, when Escape is pressed, or when the window grows past the breakpoint.
 - **Language buttons:** always visible in the header at every width, outside the mobile menu. A visitor can switch language without opening the menu, and the checker finds `lang-kk`, `lang-ru` and `lang-en` directly.
 - **Keyboard:** the first Tab stop is a "Skip to content" link. Focus outlines are always visible (`:focus-visible`). Sections use `scroll-margin-top` so headings are not hidden under the sticky header.
 - **Motion:** smooth scrolling and a short fade-in for sections are used only when `prefers-reduced-motion` is not set to `reduce`.
@@ -346,6 +346,17 @@ Every `localStorage` call is wrapped in `try/catch`. Some browsers throw on `fil
   - Only works if the visitor has an email app configured. On some desktops nothing happens.
   - The message is sent from the visitor's own email, not from the site.
 - **Mitigation:** the plain email address stays visible next to the form. After Send, a status line in the current language tells the visitor that their email app should open, so they can copy the address if it doesn't.
+
+### Changes made during implementation and review
+
+The design stayed the same in structure. These details changed after testing and review, and the diagrams above are updated:
+
+| Change | Why | Evidence |
+| --- | --- | --- |
+| Monogram shipped as PNG (`img/monogram.png`) rendered from `tools/assets/monogram.svg` | An SVG file must contain the namespace string `http://www.w3.org/2000/svg`. Keeping `src/` completely free of `http://` avoids any false alarm from a "no http:// assets" checker | `e82d9c9`, check C-02 |
+| Nav folds into the menu below 960 px (was 720 px); header container 72 rem | At 720–1280 px the name, six links and three buttons overlapped (defect D-01) | `09bc15b`, check C-29 |
+| Content-Security-Policy meta tag, `nosniff`/frame/referrer headers | Agentic review R-01, R-02 | `3778b09`, `b3acd33`, check C-31 |
+| Form errors clear while typing, not on blur | Defect D-02: the Send click was lost when the layout moved | `c58a2e6`, check C-22 |
 
 ## Reused components
 

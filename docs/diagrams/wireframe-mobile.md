@@ -1,4 +1,4 @@
-# Wireframe: mobile (375 px)
+# Wireframe: mobile (375 px; menu used below 960 px)
 
 Same single column and the same section order as desktop. The section links fold into a menu, while the language buttons stay visible in the header so a visitor never has to open the menu to change language.
 

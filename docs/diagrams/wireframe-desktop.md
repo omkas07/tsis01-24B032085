@@ -1,6 +1,6 @@
-# Wireframe: desktop (≥ 720 px)
+# Wireframe: desktop (≥ 960 px)
 
-Low-fidelity layout of `index.html`. One centred column, max width about 46 rem; the header sticks to the top while scrolling.
+Low-fidelity layout of `index.html`. One centred content column, max width about 46 rem; the header is wider (72 rem) and sticks to the top while scrolling. Between 720 and 959 px the layout is the same, but the section links fold into the menu as on mobile.
 
 ```text
 +--------------------------------------------------------------------------------+
