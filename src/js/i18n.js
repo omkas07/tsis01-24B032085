@@ -118,7 +118,7 @@ window.I18N = {
     'nf.text': 'The page you are looking for does not exist or has moved.',
     'nf.home': 'Back to the home page',
 
-    'footer.made': 'Hand-written HTML, CSS and JavaScript.',
+    'footer.made': 'Plain HTML, CSS and JavaScript, written with an AI coding assistant.',
     'footer.privacy': 'Privacy'
   },
 
@@ -235,7 +235,7 @@ window.I18N = {
     'nf.text': 'Страница, которую вы ищете, не существует или была перемещена.',
     'nf.home': 'Вернуться на главную',
 
-    'footer.made': 'HTML, CSS и JavaScript, написанные вручную.',
+    'footer.made': 'Обычные HTML, CSS и JavaScript, написанные с помощью ИИ-ассистента.',
     'footer.privacy': 'Конфиденциальность'
   },
 
@@ -352,7 +352,7 @@ window.I18N = {
     'nf.text': 'Сіз іздеген бет жоқ немесе басқа жерге көшірілген.',
     'nf.home': 'Басты бетке оралу',
 
-    'footer.made': 'Қолмен жазылған HTML, CSS және JavaScript.',
+    'footer.made': 'ЖИ көмекшісінің көмегімен жазылған қарапайым HTML, CSS және JavaScript.',
     'footer.privacy': 'Құпиялылық'
   }
 };
