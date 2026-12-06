@@ -15,7 +15,7 @@ English is the source language. Omar wrote the facts in English, and the agent d
 | `projects` | Exam portal backend (Django REST Framework + PostgreSQL); RAG pipeline from scratch in Python; Angular 17 quiz portal frontend. No links until Omar confirms the repositories are public and safe (TODO(Omar)) | Source | AI draft, proofread: TODO(Omar) | AI draft, proofread: TODO(Omar) |
 | `plans` | Draft plans, marked TODO(Omar): confirm, which Omar replaces with his real plans | Draft | Draft | Draft |
 | `contact` | Public university email `o_umirzakov@kbtu.kz` (mailto) and a contact form that builds a mailto link; validation messages | Source | AI draft, proofread: TODO(Omar) | AI draft, proofread: TODO(Omar) |
-| `privacy` | Short statement: no cookies, no analytics, only the language code in localStorage, form data is not sent to any server | Source | AI draft, proofread: TODO(Omar) | AI draft, proofread: TODO(Omar) |
+| `privacy` | Short statement: the site itself sets no cookies and uses no analytics; only the language code is kept in localStorage; the host (InfinityFree) may set a technical anti-bot cookie; form data is not sent to any server (wording changed after review R-07) | Source | AI draft, proofread: TODO(Omar) | AI draft, proofread: TODO(Omar) |
 | Metadata | `<title>`, meta description, aria-labels, image alt text, button labels, 404 page text | Source | AI draft, proofread: TODO(Omar) | AI draft, proofread: TODO(Omar) |
 
 The site does not state Global Optima dates or hackathon results, because they were not provided. Nothing is invented to fill the gap.
@@ -24,7 +24,7 @@ The site does not state Global Optima dates or hackathon results, because they w
 
 | Asset | Where used | Source | Owner | License |
 | --- | --- | --- | --- | --- |
-| Monogram "OU" (SVG) | Header mark, favicon | Hand-written SVG in this repository | Umirzakov Omar | MIT (same as the site code) |
+| Monogram "OU" | Header mark, favicon (`src/img/monogram.png`) | SVG source `tools/assets/monogram.svg` drawn for this project (AI-assisted), rendered to PNG by `tools/render_monogram.mjs` | Umirzakov Omar | MIT (same as the site code) |
 | Icons | None from external libraries. Any icon is inline SVG written in this repository | This repository | Umirzakov Omar | MIT |
 | Fonts | System font stack (`system-ui`, `Segoe UI`, `Roboto`, …). No font files are shipped or downloaded | Visitor's operating system | OS vendors | Not redistributed, so no license is needed |
 | Photographs | None | — | — | — |
@@ -62,7 +62,7 @@ The site does not state Global Optima dates or hackathon results, because they w
 
 - The site contains no photographs, names or information about any other person, so no third-party permission is needed.
 - Hackathon and club activities are described from Omar's own point of view, without naming teammates or organisers' staff.
-- AtyrauTechInvest work is described only as "AI integrations and chatbots for internal processes", which Omar confirmed is allowed under the NDA. No client names, details or code appear.
+- AtyrauTechInvest work is described only as "AI integrations and chatbots for internal processes", which is the exact wording Omar gave as the NDA limit. No client names, details or code appear.
 - Organisation names (KBTU, Bilim-Innovation lyceum, Global Optima Technologies, AtyrauTechInvest, Decentrathon, BCC-HUB, MNU, Cisco) appear only as plain text facts. No logos are used, so no trademark or image permission is needed.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
@@ -72,7 +72,7 @@ The site does not state Global Optima dates or hackathon results, because they w
 | Oversharing | Publishing a phone number, a home district, grades or NDA details | Low | High | The table above is the release gate. The agentic review (T7) and a manual read-through check the site against it. |
 | Copyright | Copying text, layout or images from the reference sites (karpathy.ai, mihaileric.com, lexfridman.com) or using unlicensed fonts and icons | Low | Medium | Original wording and CSS; no external images, fonts or icon packs; every reused item listed in `LICENSES.md`. |
 | False claims | AI adds achievements, certificates, years or numbers that Omar never stated; claims a hackathon win | Medium | High | Only facts from the initial prompt are used; missing facts become `TODO(Omar)`. Hackathons are listed as participation, with no results. Omar reviews the final text. |
-| Bias in generated text | AI translation that is stilted, gendered or overly promotional; Kazakh text that uses Russian words or wrong letters | Medium | Medium | Neutral, factual tone; Omar proofreads kk and ru; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) checked on the deployed site. |
+| Bias in generated text | AI translation that is stilted, gendered or overly promotional; Kazakh text that uses Russian words or wrong letters | Medium | Medium | Neutral, factual tone; Omar proofreads kk and ru; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, і) checked automatically (C-06) and on the deployed site; "һ" does not occur naturally in this text (review R-06). |
 | Account security | Someone takes over the GitHub or InfinityFree account and changes the site or the graded repository | Low | High | 2FA enabled on GitHub and on InfinityFree (TODO(Omar): confirm both). Unique passwords in a password manager. No credentials, FTP passwords or tokens in the repository or its history (checked before tagging). |
 | Spam to the public email | Bots harvest `o_umirzakov@kbtu.kz` | Medium | Low | University mail has spam filtering; no personal email published. |
 | Form misuse | Someone tries to inject HTML through the contact form | Low | Low | The form has no backend. Input is only URL-encoded into a `mailto:` link and never inserted as HTML. |
