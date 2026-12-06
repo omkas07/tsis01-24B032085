@@ -1,0 +1,32 @@
+%% Component diagram: static site, no server-side code.
+flowchart LR
+    subgraph Hosting["InfinityFree (HTTPS, static files in htdocs)"]
+        htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404"]
+        subgraph Pages["Pages"]
+            index["index.html<br/>semantic sections, English fallback text,<br/>data-i18n / data-section / data-testid"]
+            notfound["404.html<br/>error page, same header and switcher"]
+        end
+        subgraph Scripts["js/"]
+            i18n["i18n.js<br/>window.I18N = { kk, ru, en }"]
+            main["main.js<br/>language module · menu module · contact form module"]
+        end
+        css["css/style.css<br/>layout, themes, reduced motion"]
+        img["img/monogram.svg<br/>favicon and header mark"]
+    end
+
+    subgraph Client["Visitor's browser"]
+        storage[("localStorage<br/>key: lang")]
+        mail["Visitor's email app<br/>(mailto: link)"]
+    end
+
+    htaccess --> notfound
+    index --> css
+    index --> img
+    index --> i18n
+    index --> main
+    notfound --> css
+    notfound --> i18n
+    notfound --> main
+    main -->|reads strings| i18n
+    main -->|get / set language| storage
+    main -->|builds mailto URL| mail

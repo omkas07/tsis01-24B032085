@@ -1,0 +1,31 @@
+%% Sequence: page load and language switch (FR-01, FR-02).
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (index.html)
+    participant M as main.js
+    participant D as i18n.js (I18N dictionary)
+    participant S as localStorage
+
+    V->>B: Open page (optionally ?lang=ru)
+    B->>D: Load I18N object (static script, works on file://)
+    B->>M: Run init()
+    M->>M: Read ?lang from URL
+    alt ?lang is kk, ru or en
+        M->>M: lang = query value
+    else no valid query
+        M->>S: getItem("lang") (inside try/catch)
+        S-->>M: "kk" | "ru" | "en" | null / error
+        M->>M: lang = stored value or default "en"
+    end
+    M->>D: Look up strings for lang
+    M->>B: Set <html lang>, title, meta description,<br/>every [data-i18n] text and [data-i18n-attr] attribute
+    M->>B: Mark active button (aria-pressed="true")
+
+    V->>B: Click button data-testid="lang-kk"
+    B->>M: click handler → setLanguage("kk")
+    M->>D: Look up strings for "kk"
+    M->>B: Update DOM and <html lang="kk">
+    M->>S: setItem("lang", "kk") (inside try/catch)
+    M->>B: history.replaceState: keep ?lang in sync if present
+    B-->>V: Same scroll position, text now in Kazakh
