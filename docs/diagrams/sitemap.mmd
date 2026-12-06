@@ -1,0 +1,14 @@
+%% Sitemap: one main page with anchored sections, plus an error page.
+flowchart TD
+    home["index.html<br/>(single main page)"]
+    home --> intro["#intro<br/>data-section=intro"]
+    home --> education["#education<br/>data-section=education"]
+    home --> subjects["#subjects<br/>data-section=subjects"]
+    home --> activities["#activities<br/>data-section=activities"]
+    home --> projects["#projects<br/>data-section=projects"]
+    home --> plans["#plans<br/>data-section=plans"]
+    home --> contact["#contact<br/>data-section=contact"]
+    home --> privacy["#privacy<br/>data-section=privacy"]
+    notfound["404.html<br/>(served by .htaccess ErrorDocument)"] -->|"Back to home"| home
+    lang{{"?lang=kk | ru | en<br/>(any URL)"}} -.-> home
+    lang -.-> notfound
