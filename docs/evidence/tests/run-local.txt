@@ -1,4 +1,4 @@
-# Output of: node tests/check_site.mjs   (run 2026-12-06T15:46Z, Chromium 158.0.8127.88, local src/ after the plans text was confirmed and the TODO markers removed)
+# Output of: node tests/check_site.mjs   (run 2026-12-06T16:34Z, Chromium 158.0.8127.88, local src/, after the --url warm-up change)
 
 PASS  C-01  Every page has <meta charset="utf-8">, a viewport meta tag and a non-empty <title>  — 2 pages
 PASS  C-02  No http:// anywhere in src/ (no insecure assets or links)
@@ -25,7 +25,7 @@ PASS  C-21  Contact form: empty submit shows errors in the current language and 
 PASS  C-22  Contact form: invalid email is rejected; valid input builds the expected mailto link  — email error shown=true; mailto matches=true
 PASS  C-23  Missing URL returns the 404 page (status 404) with working assets, link home and language switch  — status=404, h1="Страница не найдена", css=true, errors=0
 PASS  C-24  With JavaScript disabled, all 8 sections show English text and the nav links stay reachable on mobile  — chars per section: 358/153/735/846/382/192/263/419; nav visible=true
-PASS  C-25  No third-party requests and total transfer under 150 KB  — 40.1 KB; external: none
+PASS  C-25  No third-party requests and total transfer under 150 KB  — 50.6 KB; external: none
 PASS  C-26  No JavaScript errors, console errors or failed requests on load and language switches
 PASS  C-27  Text contrast is at least 4.5:1 for body text, muted text, links and buttons (light and dark themes)  — all ≥ 4.5
 PASS  C-28  Reduced motion: no animation or smooth scrolling when prefers-reduced-motion is set  — reduce: animation=none, scroll=auto; no-preference: animation=fade-in

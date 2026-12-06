@@ -193,8 +193,21 @@ if (!REMOTE) {
 mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch();
 
+// Free hosts such as InfinityFree answer a first visit with a JavaScript anti-bot
+// check that sets a cookie and reloads. A real visitor passes it once; do the same
+// here, so the checks below test the site and not the host's check page.
+let hostCookies = null;
+if (REMOTE) {
+  const warm = await browser.newContext();
+  const page = await warm.newPage();
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  hostCookies = await warm.storageState();
+  console.log(`(host anti-bot check passed once; cookies kept: ${hostCookies.cookies.map((c) => c.name).join(', ') || 'none'})\n`);
+  await warm.close();
+}
+
 async function openPage(opts = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...opts });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...(hostCookies ? { storageState: hostCookies } : {}), ...opts });
   const page = await context.newPage();
   page.errors = [];
   page.requests = [];
