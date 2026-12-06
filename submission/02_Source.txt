@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/TODO(Omar)/tsis01-24B032085
+Vibe platform project: TODO(Omar): Claude Code cloud session (claude.ai/code). Add a link only if it can be shared; the exact prompts and complete responses are in ai/ and docs/evidence/initial-prompt.md in the repository.

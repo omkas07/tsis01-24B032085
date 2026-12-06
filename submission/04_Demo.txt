@@ -1,4 +1,4 @@
-URL: https://
+URL: https://TODO(Omar)
 Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+Test credentials: not required
+Known limitations: TODO(Omar): confirm after deployment. Suggested: the free host (InfinityFree) shows a JavaScript anti-bot check on the first visit, so visitors without JavaScript and some automated tools may not reach the page; the contact form opens the visitor's email app (mailto) and does not send mail itself; Kazakh and Russian texts are AI drafts proofread by Omar.
