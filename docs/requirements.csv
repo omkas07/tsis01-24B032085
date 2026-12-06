@@ -1,1 +1,43 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the site language between Kazakh, Russian and English with buttons on every main page",high,1
+FR-02,FR,,The site remembers the chosen language in localStorage and accepts a ?lang=kk|ru|en URL parameter,medium,2
+FR-03,FR,,"The home page shows a short introduction with name, field of study and the language selector",high,1
+FR-04,FR,,"An Education section shows KBTU, the Information Systems major and the previous school (Bilim-Innovation lyceum, Atyrau)",high,1
+FR-05,FR,,A Subjects section lists completed and current subjects with short truthful descriptions and no grades,high,1
+FR-06,FR,,"An Activities section shows work experience, the student club, hackathons and personal interests",high,1
+FR-07,FR,,A Projects section shows personal projects with their technology stack and links only when safe to publish,high,1
+FR-08,FR,,A Plans section describes future study and career plans,medium,1
+FR-09,FR,,A Contact section offers a mailto link and a form that validates input in the browser and builds a mailto message,medium,2
+FR-10,FR,,A Privacy section states what data the site collects and stores,high,1
+FR-11,FR,,A header navigation links to every section; on narrow screens it collapses into a menu button,high,1
+FR-12,FR,,A custom 404 page explains the error in three languages and links back to the home page,low,2
+NFR-01,NFR,,Responsiveness: the layout works from 320 px to 1920 px wide with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,Usability: the language selector is visible without scrolling and every section is reachable in at most two clicks or taps,high,1
+NFR-03,NFR,,"Accessibility: semantic HTML, alt text on every image, text contrast of at least 4.5:1, visible keyboard focus, a skip link, translated aria-labels and respect for prefers-reduced-motion",high,1
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, ID documents or private photos; no cookies, analytics or third-party trackers; localStorage holds only the language code",high,1
+NFR-05,NFR,,Security: served only over HTTPS with no http:// assets; no secrets in the repository; no backend or authentication; user input is never inserted as HTML,high,1
+NFR-06,NFR,,Performance: the home page loads with no third-party requests and a total size under 150 KB,medium,2
+NFR-07,NFR,,Maintainability: all visible text lives in src/js/i18n.js; one stylesheet and one script per concern; conventions are documented in AGENTS.md,medium,2
+NFR-08,NFR,,"Compatibility and resilience: works in current Chrome, Firefox, Safari and mobile browsers, from file:// and with JavaScript disabled (English content stays readable)",medium,2
+US-01,US,FR-01,"As a Russian- or Kazakh-speaking visitor, I want to switch the whole site to my language, so that I can read it comfortably",high,1
+US-02,US,FR-02,"As a returning visitor, I want the site to open in the language I chose last time, so that I do not have to switch again",medium,2
+US-03,US,FR-11,"As a visitor on a phone, I want a compact menu, so that I can jump to any section without zooming or side-scrolling",high,1
+US-04,US,FR-04,"As a classmate or recruiter, I want to see where Omar studies and what he has studied, so that I understand his background",high,1
+US-05,US,FR-07,"As a recruiter, I want to see Omar's projects and skills, so that I can judge his practical experience",high,1
+US-06,US,FR-09,"As a visitor, I want to write to Omar from the site, so that I can contact him without searching for an address",medium,2
+US-07,US,FR-10,"As a privacy-aware visitor, I want to know what the site stores about me, so that I can trust it",high,1
+US-08,US,FR-12,"As a visitor who followed a broken link, I want a clear error page, so that I can get back to the site",low,2
+US-09,US,FR-11,"As a keyboard-only user, I want to reach every link and button with the Tab key, so that I can use the site without a mouse",high,1
+AC-01,AC,US-01,"Given the home page in English, When I click RU, Then <html lang> becomes ru and all visible text, the title and the meta description are in Russian",high,1
+AC-02,AC,US-01,"Given the home page in any language, When I click KK, Then <html lang> becomes kk and all visible text, aria-labels and alt text are in Kazakh",high,1
+AC-03,AC,US-02,"Given I selected KK earlier, When I reload the page, Then it opens in Kazakh",medium,2
+AC-04,AC,US-02,"Given the URL ends with ?lang=ru, When I open it, Then the page is shown in Russian",medium,2
+AC-05,AC,US-03,"Given a 375 px wide screen, When I open the menu and tap Projects, Then the page scrolls to Projects, the menu closes and there is no horizontal scrolling",high,1
+AC-06,AC,US-04,"Given the home page, When I select Education in the navigation, Then I see KBTU, the Information Systems major and the Bilim-Innovation lyceum",high,1
+AC-07,AC,US-04,"Given the Subjects section, When I read it, Then each subject has a short description and no grade is shown",high,1
+AC-08,AC,US-05,"Given the Projects section, When I read it, Then each project shows its name, stack and description, and every link uses HTTPS",high,1
+AC-09,AC,US-06,"Given the contact form with an empty name or an invalid email, When I press Send, Then an error message appears in the current language and no email is opened",medium,2
+AC-10,AC,US-06,"Given the contact form with valid fields, When I press Send, Then a mailto link to o_umirzakov@kbtu.kz is built with the subject and message filled in",medium,2
+AC-11,AC,US-07,"Given the Privacy section, When I read it, Then it states that the site uses no cookies or analytics and stores only the language choice",high,1
+AC-12,AC,US-08,"Given the deployed site, When I open a URL that does not exist, Then the 404 page is shown with a link back to the home page",low,2
+AC-13,AC,US-09,"Given a freshly loaded page, When I press Tab, Then the first focused element is a skip link and every focused control has a visible outline",high,1
