@@ -1,5 +1,5 @@
 %% Component diagram: static site, no server-side code.
-flowchart LR
+flowchart TB
     subgraph Hosting["InfinityFree (HTTPS, static files in htdocs)"]
         htaccess[".htaccess<br/>HTTPS redirect, ErrorDocument 404"]
         subgraph Pages["Pages"]
@@ -14,10 +14,8 @@ flowchart LR
         img["img/monogram.svg<br/>favicon and header mark"]
     end
 
-    subgraph Client["Visitor's browser"]
-        storage[("localStorage<br/>key: lang")]
-        mail["Visitor's email app<br/>(mailto: link)"]
-    end
+    storage[("Visitor's browser: localStorage<br/>key: lang")]
+    mail(["Visitor's own email app<br/>(opened by a mailto: link)"])
 
     htaccess --> notfound
     index --> css
@@ -28,5 +26,6 @@ flowchart LR
     notfound --> i18n
     notfound --> main
     main -->|reads strings| i18n
-    main -->|get / set language| storage
     main -->|builds mailto URL| mail
+    main -->|get / set language| storage
+    storage ~~~ mail
