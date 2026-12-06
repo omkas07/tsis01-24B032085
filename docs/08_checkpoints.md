@@ -28,7 +28,7 @@ All entries are `TODO(Omar)`, because no checkpoint with a teacher or assistant 
 ## 04 Quality
 
 - **Date and with whom:** TODO(Omar), or "did not happen".
-- **Prepared:** `tests/check_site.mjs` (35 checks, 34 PASS, 1 intentional FAIL), `docs/tests.csv`, `docs/04_testing.md`, agentic review in `docs/05_ai_review.md`.
+- **Prepared:** `tests/check_site.mjs` (35 checks, all PASS after the plans text was confirmed), `docs/tests.csv`, `docs/04_testing.md`, agentic review in `docs/05_ai_review.md`.
 - **Feedback received:** TODO(Omar)
 - **What I changed because of it:** TODO(Omar)
 

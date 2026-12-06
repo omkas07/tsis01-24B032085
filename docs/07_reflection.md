@@ -16,7 +16,7 @@ I did not trust the output just because it looked finished. A Playwright script 
 
 The agent's own mistakes were caught the same way. An early draft called me a native speaker, which I never said. A size figure in the test table did not match the log. The footer claimed the code was "hand-written". All three were corrected. In the review pass I accepted four findings, corrected one (a Content-Security-Policy as a meta tag instead of a header, after testing it on `file://`) and rejected two, each with a reason and a commit.
 
-One check, C-08, still fails on purpose: the plans section is an AI draft marked TODO until I replace it with my real plans.
+One check, C-08, failed on purpose while the plans section was an unconfirmed AI draft. After I confirmed the text, all 35 checks pass.
 
 TODO(Omar): add the results of the deployed-site tests and of the manual test with another person, including anything the tester found hard.
 
@@ -24,7 +24,7 @@ TODO(Omar): add the results of the deployed-site tests and of the manual test wi
 
 - The free host shows a JavaScript anti-bot page on the first visit, so visitors without JavaScript and some automated tools may not see the site at all.
 - The contact form only opens the visitor's email app. Without one configured, the visitor has to copy the address.
-- The Kazakh and Russian texts are AI drafts that I proofread myself. TODO(Omar): say whether anyone else checked them.
+- The Kazakh and Russian texts are AI drafts that I checked myself. TODO(Omar): say whether anyone else checked them.
 - Security headers depend on whether the host enables `mod_headers`.
 
 ## Next improvement

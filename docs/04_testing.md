@@ -26,7 +26,7 @@ node tests/check_site.mjs --url https://<site>  # the deployed site (T-28)
 | C-05 | Every `data-i18n` / `data-i18n-attr` key exists | PASS |
 | C-06 | Kazakh text uses the Kazakh letters ә ғ қ ң ө ұ ү і (һ does not occur naturally in this text; see review R-06) | PASS |
 | C-07 | No credential assignments, phone numbers or student ID in `src/` | PASS |
-| C-08 | No placeholders (lorem ipsum, TODO, TBD, FIXME) | **FAIL**: `TODO(Omar)` markers on the draft plans |
+| C-08 | No placeholders (lorem ipsum, TODO, TBD, FIXME) | PASS (failed until Omar confirmed the plans text; see T-25) |
 | C-09 | `lang-kk`, `lang-ru`, `lang-en` visible on every page at 1280 and 375 px; `menu` button present | PASS |
 | C-10 | All 8 `data-section` blocks exactly once | PASS |
 | C-11 – C-13 | Clicking each language sets `<html lang>`, title, meta description and every text/attribute | PASS |
@@ -53,7 +53,7 @@ node tests/check_site.mjs --url https://<site>  # the deployed site (T-28)
 | C-34 | Three project cards complete; all links are `https:`, `mailto:` or `#` | PASS |
 | C-35 | Privacy text in all languages mentions cookies, localStorage and the host | PASS |
 
-**Total: 34 passed, 1 failed.** C-08 stays failed on purpose until Omar replaces the draft plans with his own text. The plans must not be published as if they were confirmed.
+**Total: 35 passed, 0 failed.** Until 2026-12-06 C-08 failed on purpose: the plans section was an AI draft marked `TODO(Omar)`, so it could not be published as if it were confirmed. Omar confirmed the text, the three markers were removed, and the whole suite was run again.
 
 ### Traceability: acceptance criteria → tests
 
