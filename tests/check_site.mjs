@@ -174,6 +174,14 @@ await check('C-08', 'No placeholder text in src/ (lorem ipsum, TODO, TBD, FIXME)
   return { ok: hits.length === 0, detail: hits.join(', ') };
 });
 
+await check('C-31', 'Every page sets a strict Content-Security-Policy (self only, no inline script, no plugins)', () => {
+  const bad = htmlFiles.filter((f) => {
+    const m = readFileSync(f, 'utf8').match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    return !m || !/default-src 'self'/.test(m[1]) || !/object-src 'none'/.test(m[1]) || /unsafe-inline|unsafe-eval/.test(m[1]);
+  });
+  return { ok: bad.length === 0, detail: bad.map((f) => relative(ROOT, f)).join(', ') || `${htmlFiles.length} pages` };
+});
+
 // ---------- Browser checks ----------
 
 let server = null;
