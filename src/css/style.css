@@ -13,6 +13,7 @@
   --accent: #0b6e69;
   --accent-contrast: #ffffff;
   --focus: #b4530b;
+  --error: #b3261e;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --step-0: 1.0625rem;
@@ -42,6 +43,7 @@
     --accent: #5cc8bf;
     --accent-contrast: #0d1a19;
     --focus: #f0a35e;
+    --error: #ff8a80;
   }
 }
 
@@ -571,4 +573,63 @@ main:focus {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Contact form ---------- */
+
+.contact-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 32rem;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.field__error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.contact-form .button {
+  justify-self: start;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.contact-form__status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lang-switch--end {
+  margin-left: auto;
 }

@@ -191,11 +191,38 @@
         <span data-i18n="contact.text">The easiest way to reach me is by email:</span>
         <a class="email-link" href="mailto:o_umirzakov@kbtu.kz">o_umirzakov@kbtu.kz</a>
       </p>
+
+      <h3 class="section__subtitle" data-i18n="form.title">Or write a message here</h3>
+      <p class="section__note" id="form-hint" data-i18n="form.hint">The form does not send or store anything itself: it opens your own email app with the message ready to send.</p>
+      <form class="contact-form" id="contact-form" novalidate aria-describedby="form-hint">
+        <div class="field">
+          <label class="field__label" for="cf-name" data-i18n="form.name">Your name</label>
+          <input class="field__input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error">
+          <p class="field__error" id="cf-name-error"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cf-email" data-i18n="form.email">Your email</label>
+          <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error">
+          <p class="field__error" id="cf-email-error"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cf-subject" data-i18n="form.subject">Subject</label>
+          <input class="field__input" id="cf-subject" name="subject" type="text" maxlength="120" required aria-describedby="cf-subject-error">
+          <p class="field__error" id="cf-subject-error"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cf-message" data-i18n="form.message">Message</label>
+          <textarea class="field__input" id="cf-message" name="message" rows="5" maxlength="1500" required aria-describedby="cf-message-error"></textarea>
+          <p class="field__error" id="cf-message-error"></p>
+        </div>
+        <button class="button" type="submit" data-i18n="form.submit">Open in my email app</button>
+        <p class="contact-form__status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section id="privacy" class="section" data-section="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title" class="section__title" data-i18n="privacy.title">Privacy</h2>
-      <p data-i18n="privacy.text">This site uses no cookies, analytics or trackers. It stores only your language choice in your browser (localStorage), and you can clear it at any time. No phone number, address or grades are published here.</p>
+      <p data-i18n="privacy.text">This site uses no cookies, analytics or trackers. It stores only your language choice in your browser (localStorage), and you can clear it at any time. The contact form does not send or store your data: it only opens your own email app. No phone number, address or grades are published here.</p>
     </section>
   </main>
 
