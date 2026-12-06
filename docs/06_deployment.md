@@ -13,7 +13,7 @@ There is no backend, database or third-party service. The contact form only open
 
 ### Upload steps
 
-1. Create a free InfinityFree account. Turn on two-factor authentication if the account settings offer it. TODO(Omar): confirm 2FA on InfinityFree and on GitHub (`02_content_privacy.md`, account security).
+1. Create a free InfinityFree account. Turn on two-factor authentication. Done: 2FA is on for InfinityFree and for GitHub (authenticator app), confirmed by Omar on 2026-12-06 (`02_content_privacy.md`, account security).
 2. Create a hosting account with a free subdomain. Chosen: `24b032085.infinityfreeapp.com` (see **Public URL**).
 3. Make sure the subdomain opens over `https://`. **Wait until it does before step 5**, otherwise the HTTPS redirect in `.htaccess` can make the site unreachable.
    - What really happened: the control panel refused a separate certificate for the free subdomain with the message "Free subdomains no longer support custom SSL certificates and are automatically protected by a system-wide certificate". No certificate had to be requested.
