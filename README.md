@@ -14,7 +14,7 @@ A static personal website in Kazakh, Russian and English, built with plain HTML,
 ## Links
 
 - **Website:** TODO(Omar): `https://<subdomain>.<InfinityFree domain>/` (not deployed yet, see [`docs/06_deployment.md`](docs/06_deployment.md))
-- **Repository:** TODO(Omar): `https://github.com/<user>/tsis01-24B032085`
+- **Repository:** <https://github.com/omkas07/tsis01-24B032085>
 - **Release tag:** `v1.0`, created after the deployed site is checked
 - **AI evidence:** [`ai/`](ai/) (exchanges), [`docs/evidence/`](docs/evidence/) (initial prompt, first output, test logs)
 
