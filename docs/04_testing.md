@@ -77,22 +77,24 @@ node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com  # the dep
 
 ## Manual user testing
 
-Manual testing with another person has **not happened yet**. Omar runs it after deployment and fills in this section. Nothing below has been made up.
+Manual test with another person on the deployed site, 2026-12-06. The tester wrote down what they did; Omar passed the text on, and it is summarised here without additions. Omar did not help during the test.
 
-- **Tester:** TODO(Omar): first name or "classmate", no surname needed, with their permission.
-- **Date and device:** TODO(Omar)
-- **Method:** the tester uses the deployed site on their own phone. Omar watches and does not help; he only notes where the tester hesitates or fails.
+- **Tester:** another person, not the author. TODO(Omar): add a first name or "classmate" (no surname), with their permission.
+- **Date and device:** 2026-12-06; device TODO(Omar): not stated in the tester's notes.
+- **Method:** the tester used the deployed site <https://24b032085.infinityfreeapp.com/> and did the six tasks below without help.
 
-| # | Task for the tester | Success? | Notes (what was hard) |
+| # | Task for the tester | Success? | Notes (from the tester's report) |
 | --- | --- | --- | --- |
-| M-01 | Switch the site to Kazakh, then to Russian | TODO(Omar) | |
-| M-02 | Find where Omar studied before KBTU | TODO(Omar) | |
-| M-03 | Find which technologies the exam portal uses | TODO(Omar) | |
-| M-04 | Send Omar a message through the contact form | TODO(Omar) | |
-| M-05 | Find out what the site stores about you | TODO(Omar) | |
-| M-06 | Reload the page: is it still in the chosen language? | TODO(Omar) | |
+| M-01 | Switch the site to Kazakh, then to Russian | Yes | The site opened in Kazakh (a language chosen earlier on that device is remembered). Switched to Russian, back to Kazakh and to Russian again; "everything changes at once, even the tab title". |
+| M-02 | Find where Omar studied before KBTU | Yes | Found the Bilim-Innovation lyceum in Atyrau. |
+| M-03 | Find which technologies the exam portal uses | Yes | Found Django REST Framework and PostgreSQL. |
+| M-04 | Send Omar a message through the contact form | Partly checked | Filled in the form and pressed "Открыть в почтовом приложении". The hint under the button appeared ("your email app should open now; if not, here is the address"). The tester chose not to send anything; whether the email app opened was not reported. |
+| M-05 | Find out what the site stores about you | Yes | "Only the chosen language, nothing else, no cookies or analytics"; found in the privacy section ("nice that it says so directly"). |
+| M-06 | Reload the page: is it still in the chosen language? | Yes | The chosen language stayed after reload. |
 
-**Defects found by the tester:** TODO(Omar). If none, write "none found".
+**Defects found by the tester:** none found.
+
+**General impression (tester's words):** the site is clean and dark, without anything extra, easy to read, and everything works.
 
 ## Defects and corrections
 

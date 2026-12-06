@@ -68,8 +68,8 @@ Each check matches a test in `tests.csv`. Write PASS or FAIL in `tests.csv` only
 | H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | Layout PASS (2026-12-06): Omar's iPhone, KK/RU/EN, no horizontal scroll (`evidence/deployed/phone-iphone-*.png`). Opening the menu on the phone was not captured: TODO(Omar) |
 | H-06 | A missing page shows the 404 page | Open `https://24b032085.infinityfreeapp.com/no-such-page` | T-28 | PASS (2026-12-06): status 404, styled 404 page, language switch works (check C-23) |
 | H-07 | Security headers are sent (if the host supports them) | Response headers of the home page in the test browser | T-29 | FAIL (2026-12-06): only `server: openresty` was returned although `.htaccess` is in `htdocs` (confirmed by Omar). The free host does not apply these headers; recorded as a limitation below |
-| H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | TODO(Omar) |
-| H-09 | Another person can complete the tasks in `04_testing.md` (manual testing) | Follow the M-01 to M-06 template | T-31 | TODO(Omar) |
+| H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | Partly (2026-12-06): in the manual test the form showed the status hint after Send; the tester did not send a message and did not report whether the email app opened. TODO(Omar): press Send once yourself and confirm the email app opens with the message filled in |
+| H-09 | Another person can complete the tasks in `04_testing.md` (manual testing) | Follow the M-01 to M-06 template | T-31 | PASS (2026-12-06): tasks M-01 to M-06 done without help, no defects found (`04_testing.md`) |
 
 If H-07 shows no headers, the host does not load `mod_headers`. The `<IfModule>` wrapper keeps the site working, and the meta CSP and meta referrer policy still apply. Record that result as a limitation; do not mark the check PASS.
 
