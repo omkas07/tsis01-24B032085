@@ -1,0 +1,9 @@
+{
+  "name": "tsis01-build-tools",
+  "private": true,
+  "description": "Build-time tools only (diagram rendering for the report). Nothing here is deployed.",
+  "devDependencies": {
+    "mermaid": "11.17.2",
+    "playwright": "^1.40.0"
+  }
+}
