@@ -179,18 +179,23 @@ h4 {
   gap: var(--space-1);
 }
 
-.lang-switch__btn {
-  min-width: 2.75rem;
+/* Shared look of the small header controls (language and menu buttons). */
+.lang-switch__btn,
+.menu-btn {
   min-height: 2.75rem;
-  padding: 0 var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: transparent;
   color: var(--text);
   font: inherit;
+  cursor: pointer;
+}
+
+.lang-switch__btn {
+  min-width: 2.75rem;
+  padding: 0 var(--space-2);
   font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .lang-switch__btn[aria-pressed="true"] {
@@ -203,15 +208,8 @@ h4 {
   display: none;
   align-items: center;
   gap: var(--space-2);
-  min-height: 2.75rem;
   padding: 0 var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
   font-size: 0.9rem;
-  cursor: pointer;
 }
 
 .menu-btn__icon,
@@ -349,6 +347,10 @@ main:focus {
   color: var(--muted);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+}
+
+.timeline__body {
+  grid-column: 2;
 }
 
 .timeline__body > * {
@@ -565,6 +567,10 @@ main:focus {
   .skills__row {
     grid-template-columns: 1fr;
     gap: var(--space-1);
+  }
+
+  .timeline__body {
+    grid-column: 1;
   }
 }
 
