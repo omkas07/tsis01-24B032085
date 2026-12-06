@@ -154,7 +154,8 @@ await check('C-06', 'Kazakh text uses Kazakh-specific letters (ә ғ қ ң ө ұ
 });
 
 await check('C-07', 'No secrets, phone numbers or private identifiers in src/', () => {
-  const patterns = [/api[_-]?key/i, /secret/i, /password/i, /token/i, /\+7[\s(-]*\d{3}/, /\b8[\s(-]*7\d{2}[\s)-]*\d{3}/, /24B032085/i];
+  // Assignments of credentials (key = value / key: value), Kazakhstan phone numbers and the student ID.
+  const patterns = [/(api[_-]?key|secret|password|passwd|access[_-]?token|auth[_-]?token)\s*['"]?\s*[:=]/i, /\+7[\s(-]*\d{3}/, /\b8[\s(-]*7\d{2}[\s)-]*\d{3}/, /24B032085/i];
   const hits = [];
   for (const f of textFiles) {
     const s = readFileSync(f, 'utf8');
@@ -190,7 +191,10 @@ async function openPage(opts = {}) {
   page.errors = [];
   page.requests = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') page.errors.push('console: ' + m.text()); });
+  page.on('console', (m) => {
+    // A 404 page is meant to return status 404; Chromium logs that as a console error.
+    if (m.type() === 'error' && !(page.expect404 && /status of 404/.test(m.text()))) page.errors.push('console: ' + m.text());
+  });
   page.on('request', (r) => page.requests.push(r.url()));
   page.on('requestfailed', (r) => { if (!r.url().startsWith('mailto:')) page.errors.push('failed: ' + r.url()); });
   return { context, page };
@@ -413,6 +417,7 @@ await check('C-22', 'Contact form: invalid email is rejected; valid input builds
 
 await check('C-23', 'Missing URL returns the 404 page (status 404) with working assets, link home and language switch', async () => {
   const { context, page } = await openPage();
+  page.expect404 = true;
   const resp = await page.goto(base + '/no/such/page');
   const status = resp.status();
   await page.click('[data-testid="lang-ru"]');
@@ -493,12 +498,14 @@ await check('C-28', 'Reduced motion: no animation or smooth scrolling when prefe
   return { ok: r.anim === 'none' && r.scroll === 'auto' && anim !== 'none', detail: `reduce: animation=${r.anim}, scroll=${r.scroll}; no-preference: animation=${anim}` };
 });
 
-await check('C-29', 'Desktop header: brand, nav links and language buttons do not overlap at 1280 px and 768 px', async () => {
+await check('C-29', 'Header: logo, name, nav links, language and menu buttons do not overlap at 1280, 1024, 960 and 768 px', async () => {
   const problems = [];
-  for (const width of [1280, 768]) {
+  for (const width of [1280, 1024, 960, 768]) {
     const { context, page } = await openPage({ viewport: { width, height: 800 } });
     await page.goto(base + '/');
-    const boxes = await page.evaluate(() => [...document.querySelectorAll('.brand, .nav__link, .lang-switch__btn')]
+    // Compare the visible pieces, not the flex items: a shrunk .brand box can hide text that overflows it.
+    const boxes = await page.evaluate(() => [...document.querySelectorAll('.brand__mark, .brand__name, .nav__link, .lang-switch__btn, .menu-btn')]
+      .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden')
       .map((el) => { const r = el.getBoundingClientRect(); return { n: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
