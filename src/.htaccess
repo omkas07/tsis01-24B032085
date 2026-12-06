@@ -1,0 +1,14 @@
+# Apache settings for InfinityFree (static site, no server-side code).
+
+# Serve our own error page for missing URLs.
+ErrorDocument 404 /404.html
+
+# Send every visitor to HTTPS. Upload this file only after the free SSL
+# certificate for the subdomain is active, otherwise the site will not load.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Text files are UTF-8 (Kazakh and Russian letters).
+AddDefaultCharset UTF-8
