@@ -1,4 +1,4 @@
-URL: https://TODO(Omar)
+URL: https://24b032085.infinityfreeapp.com/
 Commit: v1.0
 Test credentials: not required
-Known limitations: TODO(Omar): confirm after deployment. Suggested: the free host (InfinityFree) shows a JavaScript anti-bot check on the first visit, so visitors without JavaScript and some automated tools may not reach the page; the contact form opens the visitor's email app (mailto) and does not send mail itself; Kazakh and Russian texts are AI drafts proofread by Omar.
+Known limitations: free hosting (InfinityFree) shows a JavaScript anti-bot check on the first visit, so visitors without JavaScript and some automated tools may not reach the page; the contact form opens the visitor's own email app (mailto) and does not send mail itself; security headers from .htaccess (nosniff, X-Frame-Options, Referrer-Policy) were not observed on the free host; the meta Content-Security-Policy and referrer policy still apply.

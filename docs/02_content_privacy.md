@@ -45,7 +45,7 @@ The site does not state Global Optima dates or hackathon results, because they w
 | Personal email | Omitted | Not needed; the university email is enough. |
 | Phone number | Omitted | Course rule and privacy. |
 | Home address, city district, date of birth | Omitted | Course rule and privacy. |
-| Student ID (24B032085) | Private | Appears only in the repository (its name, `README.md`, `submission.json` and the submission files), because the course requires it. Not shown on the website. |
+| Student ID (24B032085) | Private (repository and site address only) | Appears in the repository (its name, `README.md`, `submission.json` and the submission files) and in the site's subdomain `24b032085.infinityfreeapp.com`, as the course suggests ("YourStudentID" subdomain). It is not shown in the text of any page. |
 | Grades, GPA, transcripts, ID documents | Omitted | Course rule. |
 | Photos of Omar | Omitted | Not needed for the brief; avoids publishing biometric data. |
 | Photos of other people | Omitted | No permission obtained. |

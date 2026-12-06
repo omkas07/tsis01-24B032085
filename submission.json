@@ -2,7 +2,7 @@
   "student_id": "24B032085",
   "full_name": "Umirzakov Omar",
   "group": "Tue, 16 - 19",
-  "site_url": "https://TODO",
+  "site_url": "https://24b032085.infinityfreeapp.com/",
   "repo_url": "https://github.com/omkas07/tsis01-24B032085",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code",
@@ -13,5 +13,9 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Free hosting (InfinityFree) shows a JavaScript anti-bot check on the first visit, so visitors without JavaScript and some automated tools may not reach the page",
+    "The contact form opens the visitor's own email app (mailto) and does not send mail itself",
+    "Security headers from .htaccess (nosniff, X-Frame-Options, Referrer-Policy) were not observed on the free host; the meta Content-Security-Policy and referrer policy still apply"
+  ]
 }

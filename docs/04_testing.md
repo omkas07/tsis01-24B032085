@@ -14,7 +14,7 @@ Tests that need the deployed site, other browsers or another person have not bee
 ```bash
 cd tests && npm install && npx playwright install chromium && cd ..
 node tests/check_site.mjs                       # local copy of src/
-node tests/check_site.mjs --url https://<site>  # the deployed site (T-28)
+node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com  # the deployed site (T-28)
 ```
 
 | Check | What it verifies | Result (2026-12-06) |
@@ -53,7 +53,9 @@ node tests/check_site.mjs --url https://<site>  # the deployed site (T-28)
 | C-34 | Three project cards complete; all links are `https:`, `mailto:` or `#` | PASS |
 | C-35 | Privacy text in all languages mentions cookies, localStorage and the host | PASS |
 
-**Total: 35 passed, 0 failed.** Until 2026-12-06 C-08 failed on purpose: the plans section was an AI draft marked `TODO(Omar)`, so it could not be published as if it were confirmed. Omar confirmed the text, the three markers were removed, and the whole suite was run again.
+**Deployed site (2026-12-06):** the same 35 checks also pass on <https://24b032085.infinityfreeapp.com/> (log: [`evidence/deployed/run-deployed.txt`](evidence/deployed/run-deployed.txt)).
+
+**Total (local): 35 passed, 0 failed.** Until 2026-12-06 C-08 failed on purpose: the plans section was an AI draft marked `TODO(Omar)`, so it could not be published as if it were confirmed. Omar confirmed the text, the three markers were removed, and the whole suite was run again.
 
 ### Traceability: acceptance criteria → tests
 
@@ -70,7 +72,7 @@ node tests/check_site.mjs --url https://<site>  # the deployed site (T-28)
 | AC-09 | T-10 | C-21 | PASS |
 | AC-10 | T-11 | C-22 | PASS (failed on first run, fixed) |
 | AC-11 | T-12 | C-35 | PASS |
-| AC-12 | T-13, T-28 | C-23 | PASS (local); deployed: TODO(Omar) |
+| AC-12 | T-13, T-28 | C-23 | PASS (local and deployed) |
 | AC-13 | T-14 | C-20 | PASS |
 
 ## Manual user testing
@@ -104,6 +106,7 @@ Manual testing with another person has **not happened yet**. Omar runs it after 
 | D-06 | Footer claimed the code was "hand-written", but it was AI-assisted | Agentic review R-03 | Footer states that an AI coding assistant was used | `6ed0388` |
 | D-07 | 404 brand link's accessible name did not contain its visible text | Agentic review R-04 | New key `brand.home` | `7c8f01e` |
 | D-08 | Privacy statement "no cookies" would be false on InfinityFree, whose anti-bot check can set a cookie | Agentic review R-07 | Statement says the site itself sets none and names the host's cookie | `918ade8` |
+| D-09 | On the deployed site C-23 and C-24 failed: every fresh test browser got InfinityFree's anti-bot check page (status 200, no site HTML without JavaScript) instead of the site | First `--url` run | In `--url` mode the test passes the host check once and keeps its cookie, like a real visitor. The no-JS first visit stays a hosting limitation (`06_deployment.md`) | `ab95f94` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
