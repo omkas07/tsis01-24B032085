@@ -2,7 +2,7 @@
 
 All results below come from real runs on 2026-12-06. The full output of the last automated run is in [`evidence/tests/run-local.txt`](evidence/tests/run-local.txt), and screenshots are in [`evidence/tests/`](evidence/tests/). The test table with traceability to acceptance criteria is [`tests.csv`](tests.csv). It has 31 tests and covers every AC from AC-01 to AC-13.
 
-Tests that need the deployed site, other browsers or another person have not been run yet. Their `actual` and `result` cells are empty and marked `TODO(Omar)`.
+Tests on the deployed site, on Omar's phone and with another person were run on 2026-12-06 after the upload (T-28 to T-31). Test T-27 (other browsers) was only partly run; its result cell stays empty, as the rules require for a test that was not fully run.
 
 ## Automated checks
 
@@ -112,7 +112,7 @@ Manual test with another person on the deployed site, 2026-12-06. The tester wro
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
-- **HTTPS:** InfinityFree provides a free SSL certificate for the subdomain. `.htaccess` redirects every `http://` request to `https://`, and must only be uploaded after the certificate is active (`06_deployment.md`). The site contains no `http://` URL at all (C-02), so there is no mixed content. The redirect and certificate on the live site are checked in T-29 (TODO(Omar)).
+- **HTTPS:** the free InfinityFree subdomain is covered automatically by the host's shared certificate (ZeroSSL, verified on the live site). `.htaccess` redirects every `http://` request to `https://`; Omar confirmed the redirect in his browser (`06_deployment.md`, H-01, H-02). The site contains no `http://` URL at all (C-02), so there is no mixed content.
 - **Input validation:**
   - The contact form is the only input. It is validated in the browser: required fields, an email pattern and a minimum message length, with `maxlength` on every field.
   - Errors appear in the current language next to the field (`aria-invalid`, `aria-describedby`).

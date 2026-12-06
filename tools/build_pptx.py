@@ -90,7 +90,7 @@ def main():
         "Iteration 2: saved language, ?lang=, validated mailto form, trilingual 404 page, .htaccess",
         "Testing → debugging → refactoring → agentic review, each in small commits",
         "Documentation, evidence, report and this presentation generated from the repository",
-        "Deployment, v1.0 tag and manual test: done by Omar after this build",
+        "Launch: deployed on InfinityFree, 35/35 checks on the live site, phone and manual tests, tag v1.0",
     ])
 
     # 3. Key features
@@ -124,8 +124,8 @@ def main():
         "tests/check_site.mjs: Playwright + html-validate, 35 checks C-01 … C-35",
         "Last local run: 35 passed, 0 failed (C-08 passed once the plans text was confirmed)",
         "tests.csv: 31 tests, every acceptance criterion AC-01 … AC-13 covered",
-        "Deployed-site, other-browser and manual tests: left empty until really run (TODO(Omar))",
-        "8 defects recorded with fixes, e.g. lost click on Send, header overlap, a false PASS in a test",
+        "Live site: 35/35 checks; iPhone in kk/ru/en; manual test by a classmate, no defects",
+        "9 defects recorded with fixes, e.g. lost click on Send, header overlap, a false PASS in a test",
     ], width=7.6, size=17)
     picture(s, EVID / "lang-kk.png", 8.4, 1.5, 4.6, 4.5)
 
@@ -147,7 +147,7 @@ def main():
         "A test reported PASS while the screenshot showed overlapping header items",
         "Footer claimed the code was \"hand-written\": replaced with an honest statement",
         "Privacy text said \"no cookies\", but the free host sets an anti-bot cookie",
-        "Free hosting: JavaScript anti-bot check, SSL activation time, unknown mod_headers support",
+        "Free hosting: JavaScript anti-bot check on first visit; .htaccess security headers not applied",
         "Several prompts were stopped by automatic safety checks; work resumed from the repository",
     ])
 
@@ -156,7 +156,7 @@ def main():
     bullets(s, [
         "T1 requirements and backlog · T2 content, privacy and ethics · T3 design and diagrams",
         "T6 testing, traceability, security · T7 AI workflow and review · T8 deployment",
-        "Reflection draft (543 words) and supervision checkpoints (only real ones, TODO until held)",
+        "Reflection (460 words) and supervision checkpoints (none took place, recorded as such)",
         "AI evidence (03_AI_Evidence.pdf): initial prompt and 8 exchanges",
         "Both PDFs are built from the Markdown files by tools/build_pdfs.py",
     ])

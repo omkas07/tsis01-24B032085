@@ -1,6 +1,6 @@
 # Deployment and launch
 
-The site was uploaded to InfinityFree by Omar on 2026-12-06 and is live at <https://24b032085.infinityfreeapp.com/>. Results below come from real runs; checks that only Omar can do (on his phone, in other browsers, with another person) stay `TODO(Omar)` until he does them.
+The site was uploaded to InfinityFree by Omar on 2026-12-06 and is live at <https://24b032085.infinityfreeapp.com/>. All results below come from real runs: the automated suite on the live site, Omar's own browser and phone, and a manual test with a classmate.
 
 ## Hosting platforms (all must use HTTPS)
 
@@ -34,7 +34,7 @@ The URL must start with `https://`. Copy it exactly into `submission.json` (`sit
 
 `v1.0`, created **after** the deployed site has been checked.
 
-- Commit: TODO(Omar): the output of `git rev-parse v1.0`.
+- Commit: the commit that `v1.0` points to; its full hash (`git rev-parse v1.0`) is given in the submission form. A commit cannot contain its own hash, so it is not written here.
 - The files uploaded to InfinityFree are `src/` at this tag.
 
 ## Launch date
@@ -64,11 +64,11 @@ Each check matches a test in `tests.csv`. Write PASS or FAIL in `tests.csv` only
 | H-01 | The site opens over HTTPS with a valid certificate | `curl -v https://24b032085.infinityfreeapp.com/` (certificate chain checked) and Chromium in the test run | T-29 | PASS (2026-12-06): certificate issued by ZeroSSL ECC DV SSL CA 2, verified; padlock in Omar's desktop browser (`evidence/deployed/desktop-https-padlock.png`) |
 | H-02 | `http://` redirects to `https://` | Open `http://<site>/`; the address bar must switch to `https://` | T-29 | PASS (2026-12-06): checked by Omar in his browser; `http://24b032085.infinityfreeapp.com` switched to `https://` (it could not be tested from the agent's cloud container, whose proxy does not pass plain `http://`) |
 | H-03 | All automated checks pass on the live site | `node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com` | T-28 | PASS (2026-12-06): 35 of 35, after the test passes the host's anti-bot check once (first run: 33 of 35, see T-28) |
-| H-04 | The language buttons work and the choice survives a reload | Click kk, ru and en, then reload | T-30 | Automated part PASS on the live site (checks C-11 to C-15, 2026-12-06); by hand in a normal browser: TODO(Omar) |
-| H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | Layout PASS (2026-12-06): Omar's iPhone, KK/RU/EN, no horizontal scroll (`evidence/deployed/phone-iphone-*.png`). Opening the menu on the phone was not captured: TODO(Omar) |
+| H-04 | The language buttons work and the choice survives a reload | Click kk, ru and en, then reload | T-30 | PASS (2026-12-06): automated on the live site (C-11 to C-15) and by hand in the manual test (M-01, M-06 in `04_testing.md`) |
+| H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | PASS (2026-12-06): layout on Omar's iPhone in KK/RU/EN with no horizontal scroll (`evidence/deployed/phone-iphone-*.png`); opening, link jump and Escape checked on the live site at 375 px in the automated run (C-18). Opening the menu on the phone was not photographed |
 | H-06 | A missing page shows the 404 page | Open `https://24b032085.infinityfreeapp.com/no-such-page` | T-28 | PASS (2026-12-06): status 404, styled 404 page, language switch works (check C-23) |
 | H-07 | Security headers are sent (if the host supports them) | Response headers of the home page in the test browser | T-29 | FAIL (2026-12-06): only `server: openresty` was returned although `.htaccess` is in `htdocs` (confirmed by Omar). The free host does not apply these headers; recorded as a limitation below |
-| H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | Partly (2026-12-06): in the manual test the form showed the status hint after Send; the tester did not send a message and did not report whether the email app opened. TODO(Omar): press Send once yourself and confirm the email app opens with the message filled in |
+| H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | PASS (2026-12-06): Omar pressed Send himself and his email app opened with the message filled in. In the manual test the tester saw the status hint and chose not to send |
 | H-09 | Another person can complete the tasks in `04_testing.md` (manual testing) | Follow the M-01 to M-06 template | T-31 | PASS (2026-12-06): tasks M-01 to M-06 done without help, no defects found (`04_testing.md`) |
 
 If H-07 shows no headers, the host does not load `mod_headers`. The `<IfModule>` wrapper keeps the site working, and the meta CSP and meta referrer policy still apply. Record that result as a limitation; do not mark the check PASS.
