@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Omar Umirzakov — Information Systems student at KBTU</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Personal website of Omar Umirzakov: education at KBTU, subjects, experience, projects, plans and contact.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/monogram.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#intro" data-i18n-attr="aria-label:brand.label" aria-label="Omar Umirzakov, back to top">
+        <img class="brand__mark" src="img/monogram.png" width="32" height="32" data-i18n-attr="alt:brand.alt" alt="OU monogram">
+        <span class="brand__name">Omar Umirzakov</span>
+      </a>
+
+      <nav class="nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Sections">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a class="nav__link" href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a class="nav__link" href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a class="nav__link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav__link" href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
+        <button type="button" class="lang-switch__btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" data-i18n-attr="aria-label:lang.kk" aria-label="Kazakh (KK)">KK</button>
+        <button type="button" class="lang-switch__btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" data-i18n-attr="aria-label:lang.ru" aria-label="Russian (RU)">RU</button>
+        <button type="button" class="lang-switch__btn" data-lang="en" data-testid="lang-en" aria-pressed="true" data-i18n-attr="aria-label:lang.en" aria-label="English (EN)">EN</button>
+      </div>
+
+      <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.open" aria-label="Open section menu">
+        <span class="menu-btn__icon" aria-hidden="true"></span>
+        <span data-i18n="menu.text">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="intro" class="section intro" data-section="intro" aria-labelledby="intro-title">
+      <p class="intro__kicker" data-i18n="intro.kicker">Information Systems student · KBTU</p>
+      <h1 id="intro-title" class="intro__title">Omar Umirzakov</h1>
+      <p class="intro__lead" data-i18n="intro.lead">I study Information Systems at KBTU and build backend services and AI tools.</p>
+      <p data-i18n="intro.text">Most of my work is in Python: APIs with FastAPI and Django, PostgreSQL databases and applications that use large language models with document search (RAG). Outside of code I like movies and side projects.</p>
+      <p class="intro__actions">
+        <a class="button" href="mailto:o_umirzakov@kbtu.kz" data-i18n="intro.email">Email me</a>
+        <a class="button button--ghost" href="#projects" data-i18n="intro.projects">See projects</a>
+      </p>
+    </section>
+
+    <section id="education" class="section" data-section="education" aria-labelledby="education-title">
+      <h2 id="education-title" class="section__title" data-i18n="edu.title">Education</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__date" data-i18n="edu.now">Now</p>
+          <div class="timeline__body">
+            <h3 class="timeline__title" data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+            <p data-i18n="edu.kbtu.major">Major: Information Systems</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date" data-i18n="edu.before">Before KBTU</p>
+          <div class="timeline__body">
+            <h3 class="timeline__title" data-i18n="edu.school.name">Bilim-Innovation lyceum, Atyrau</h3>
+            <p data-i18n="edu.school.desc">Secondary education</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="subjects" class="section" data-section="subjects" aria-labelledby="subjects-title">
+      <h2 id="subjects-title" class="section__title" data-i18n="subjects.title">Completed and current subjects</h2>
+      <p class="section__note" data-i18n="subjects.note">Short descriptions of courses I have taken or am taking now. Grades are not published.</p>
+      <dl class="subjects">
+        <div class="subjects__item">
+          <dt data-i18n="subj.bis.name">Basics of Information Systems</dt>
+          <dd data-i18n="subj.bis.desc">How organisations combine data, processes, people and technology into information systems.</dd>
+        </div>
+        <div class="subjects__item">
+          <dt data-i18n="subj.ml.name">Intro to Machine Learning</dt>
+          <dd data-i18n="subj.ml.desc">Core ideas of supervised and unsupervised learning, and how models are trained and evaluated.</dd>
+        </div>
+        <div class="subjects__item">
+          <dt data-i18n="subj.sec.name">Cybersecurity Essentials (Cisco CyberOps)</dt>
+          <dd data-i18n="subj.sec.desc">Security operations basics from the Cisco CyberOps course: threats, monitoring and incident response.</dd>
+        </div>
+        <div class="subjects__item">
+          <dt data-i18n="subj.soft.name">Soft Skills in English</dt>
+          <dd data-i18n="subj.soft.desc">Communication, teamwork and presentation skills, practised in English.</dd>
+        </div>
+        <div class="subjects__item">
+          <dt data-i18n="subj.aise.name">AI-driven Software Engineering</dt>
+          <dd data-i18n="subj.aise.desc">Building software with AI coding assistants while keeping requirements, testing and code review in place.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="activities" class="section" data-section="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title" class="section__title" data-i18n="act.title">Experience and activities</h2>
+
+      <h3 class="section__subtitle" data-i18n="act.work">Work experience</h3>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__date" data-i18n="act.ati.date">Aug–Nov 2026</p>
+          <div class="timeline__body">
+            <h4 class="timeline__title">AtyrauTechInvest</h4>
+            <p class="timeline__meta" data-i18n="act.ati.role">Junior, AI solutions</p>
+            <p data-i18n="act.ati.desc">AI integrations and chatbots for internal processes.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__date"></p>
+          <div class="timeline__body">
+            <h4 class="timeline__title">Global Optima Technologies</h4>
+            <p class="timeline__meta" data-i18n="act.go.role">AI engineering</p>
+            <p data-i18n="act.go.desc">Worked on a RAG chatbot built on Chroma for searching documents.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="section__subtitle" data-i18n="act.club">Student club</h3>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__date" data-i18n="act.ote.date">Jan–May 2025</p>
+          <div class="timeline__body">
+            <h4 class="timeline__title" data-i18n="act.ote.name">OTE student club at KBTU, Projects department</h4>
+            <p data-i18n="act.ote.desc">Came up with event ideas, looked for venues and prepared games.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="section__subtitle" data-i18n="act.hack">Hackathons</h3>
+      <ul class="plain-list">
+        <li><strong>Decentrathon 6.0</strong> — <span data-i18n="act.dec.desc">Grand Mobile case: a tool for checking the quality of app localization.</span></li>
+        <li><strong>BCC-HUB x MNU FinTech Hackathon</strong> — <span data-i18n="act.bcc.desc">An AI agent that reviews requirements documents.</span></li>
+      </ul>
+
+      <h3 class="section__subtitle" data-i18n="act.interests">Interests</h3>
+      <p data-i18n="act.interests.text">Coding, movies, side projects.</p>
+
+      <h3 class="section__subtitle" data-i18n="act.skills">Skills</h3>
+      <dl class="skills">
+        <div class="skills__row"><dt data-i18n="skills.languages">Languages</dt><dd><ul class="tags"><li>Python</li><li>SQL</li><li>C++</li><li>Java</li></ul></dd></div>
+        <div class="skills__row"><dt data-i18n="skills.backend">Backend</dt><dd><ul class="tags"><li>FastAPI</li><li>Django</li><li>DRF</li><li>SQLAlchemy</li><li>Alembic</li></ul></dd></div>
+        <div class="skills__row"><dt data-i18n="skills.data">Databases</dt><dd><ul class="tags"><li>PostgreSQL</li><li>Redis</li></ul></dd></div>
+        <div class="skills__row"><dt data-i18n="skills.ai">AI</dt><dd><ul class="tags"><li>OpenAI API</li><li>Anthropic API</li><li>RAG</li><li>Chroma</li><li>LangChain</li><li>LangGraph</li></ul></dd></div>
+        <div class="skills__row"><dt data-i18n="skills.frontend">Frontend</dt><dd><ul class="tags"><li>Angular</li></ul></dd></div>
+        <div class="skills__row"><dt data-i18n="skills.tools">Tools</dt><dd><ul class="tags"><li>Git</li><li>Docker</li><li>PyTest</li><li>Postman</li></ul></dd></div>
+      </dl>
+    </section>
+
+    <section id="projects" class="section" data-section="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section__title" data-i18n="projects.title">Projects</h2>
+      <p class="section__note" data-i18n="projects.note">Personal projects.</p>
+      <ul class="cards">
+        <li class="card">
+          <h3 class="card__title" data-i18n="proj.exam.name">Exam portal backend</h3>
+          <p class="card__stack">Django REST Framework · PostgreSQL</p>
+          <p data-i18n="proj.exam.desc">Server side of an exam portal, built with Django REST Framework and PostgreSQL.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__title" data-i18n="proj.rag.name">RAG pipeline from scratch</h3>
+          <p class="card__stack">Python</p>
+          <p data-i18n="proj.rag.desc">A retrieval-augmented generation pipeline written in Python without a ready-made framework.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__title" data-i18n="proj.quiz.name">Quiz portal frontend</h3>
+          <p class="card__stack">Angular 17</p>
+          <p data-i18n="proj.quiz.desc">Client side of a quiz portal, built with Angular 17.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="plans" class="section" data-section="plans" aria-labelledby="plans-title">
+      <h2 id="plans-title" class="section__title" data-i18n="plans.title">Plans</h2>
+      <p data-i18n="plans.text">Finish my Information Systems degree at KBTU and keep growing as a backend and AI engineer: build reliable Python services, learn system design and bring AI features into real products.</p>
+    </section>
+
+    <section id="contact" class="section" data-section="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section__title" data-i18n="contact.title">Contact</h2>
+      <p>
+        <span data-i18n="contact.text">The easiest way to reach me is by email:</span>
+        <a class="email-link" href="mailto:o_umirzakov@kbtu.kz">o_umirzakov@kbtu.kz</a>
+      </p>
+    </section>
+
+    <section id="privacy" class="section" data-section="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" class="section__title" data-i18n="privacy.title">Privacy</h2>
+      <p data-i18n="privacy.text">This site uses no cookies, analytics or trackers. It stores only your language choice in your browser (localStorage), and you can clear it at any time. No phone number, address or grades are published here.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Omar Umirzakov · <span data-i18n="footer.made">Hand-written HTML, CSS and JavaScript.</span> · <a href="#privacy" data-i18n="footer.privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>
