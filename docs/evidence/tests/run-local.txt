@@ -1,0 +1,39 @@
+# Output of: node tests/check_site.mjs   (run 2026-12-06T13:11Z, Chromium 158.0.8127.88, local src/ at commit 918ade8 + test changes)
+
+PASS  C-01  Every page has <meta charset="utf-8">, a viewport meta tag and a non-empty <title>  — 2 pages
+PASS  C-02  No http:// anywhere in src/ (no insecure assets or links)
+PASS  C-03  Every local href/src in every page points to an existing file
+PASS  C-04  kk, ru and en dictionaries have exactly the same keys, and no value is empty  — 103 keys per language
+PASS  C-05  Every data-i18n / data-i18n-attr key used in the pages exists in the dictionary
+PASS  C-06  Kazakh text uses Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і)  — present: ә ғ қ ң ө ұ ү і; not used: һ
+PASS  C-07  No secrets, phone numbers or private identifiers in src/
+FAIL  C-08  No placeholder text in src/ (lorem ipsum, TODO, TBD, FIXME)  — src/js/i18n.js:92, src/js/i18n.js:210, src/js/i18n.js:328
+PASS  C-31  Every page sets a strict Content-Security-Policy (self only, no inline script, no plugins)  — 2 pages
+PASS  C-09  lang-kk / lang-ru / lang-en buttons are visible on every page (desktop and 375 px); menu button has data-testid="menu"
+PASS  C-10  All 8 data-section blocks exist exactly once on the main page
+PASS  C-11  Clicking lang-ru sets <html lang="ru"> and every text, title, meta description, aria-label and alt to ru  — html lang=ru; title ok=true; mismatches=0
+PASS  C-12  Clicking lang-kk sets <html lang="kk"> and every text, title, meta description, aria-label and alt to kk  — html lang=kk; title ok=true; mismatches=0
+PASS  C-13  Clicking lang-en sets <html lang="en"> and every text, title, meta description, aria-label and alt to en  — html lang=en; title ok=true; mismatches=0
+PASS  C-14  Language choice survives a reload (localStorage)  — after reload html lang=kk, stored=kk
+PASS  C-15  ?lang=ru opens in Russian; ?lang=xx falls back to English  — ?lang=ru→ru; ?lang=xx→en; URL after switching to kk: /?lang=kk
+PASS  C-16  Site still works when localStorage throws (blocked storage)  — html lang=ru; page errors=0
+PASS  C-17  No horizontal scrolling at 375 px and 320 px in all three languages (menu closed and open)  — scrollWidth = clientWidth everywhere
+PASS  C-18  Mobile menu: opens, jumping to Projects closes it and scrolls there; Escape closes it  — open=true, after link=false, Projects top=68px, after Esc=false
+PASS  C-19  Every <img> has a non-empty alt text, translated in every language
+PASS  C-20  Keyboard: first Tab focuses the skip link; focused controls show an outline  — first focus: .skip-link; without outline: none
+PASS  C-21  Contact form: empty submit shows errors in the current language and does not open email; errors re-translate  — ru errors ok=true, kk after switch ok=true, mailto opened=false
+PASS  C-22  Contact form: invalid email is rejected; valid input builds the expected mailto link  — email error shown=true; mailto matches=true
+PASS  C-23  Missing URL returns the 404 page (status 404) with working assets, link home and language switch  — status=404, h1="Страница не найдена", css=true, errors=0
+PASS  C-24  With JavaScript disabled, all 8 sections show English text and the nav links stay reachable on mobile  — chars per section: 358/153/735/846/382/192/263/419; nav visible=true
+PASS  C-25  No third-party requests and total transfer under 150 KB  — 50.9 KB; external: none
+PASS  C-26  No JavaScript errors, console errors or failed requests on load and language switches
+PASS  C-27  Text contrast is at least 4.5:1 for body text, muted text, links and buttons (light and dark themes)  — all ≥ 4.5
+PASS  C-28  Reduced motion: no animation or smooth scrolling when prefers-reduced-motion is set  — reduce: animation=none, scroll=auto; no-preference: animation=fade-in
+PASS  C-29  Header: logo, name, nav links, language and menu buttons do not overlap at 1280, 1024, 960 and 768 px in kk, ru and en
+PASS  C-32  Choosing Education in the nav scrolls to it; it shows KBTU, Information Systems and the Bilim-Innovation lyceum  — Education top=68px; KBTU, major and lyceum present=true
+PASS  C-33  Subjects: five subjects, each with a non-empty description, and no grades or GPA anywhere on the page  — 5 subjects; grade-like text found=false
+PASS  C-34  Projects: every card shows a name, a stack and a description; every link on the page is https:, mailto: or same-page  — 3 cards; links checked=12; other links: none
+PASS  C-35  Privacy statement in kk, ru and en mentions cookies, localStorage and the hosting provider  — all three languages
+PASS  C-30  HTML validates with html-validate (recommended rules)
+
+34 passed, 1 failed (local src/ via test server)

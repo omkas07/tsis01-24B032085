@@ -532,6 +532,53 @@ await check('C-29', 'Header: logo, name, nav links, language and menu buttons do
   return { ok: problems.length === 0, detail: problems.join('; ') };
 });
 
+await check('C-32', 'Choosing Education in the nav scrolls to it; it shows KBTU, Information Systems and the Bilim-Innovation lyceum', async () => {
+  const { context, page } = await openPage();
+  await page.goto(base + '/');
+  await page.click('#site-nav a[href="#education"]');
+  await page.waitForTimeout(300);
+  const top = await page.evaluate(() => document.getElementById('education').getBoundingClientRect().top);
+  const text = await page.textContent('[data-section="education"]');
+  await context.close();
+  const ok = top >= 0 && top < 150 && /KBTU/.test(text) && /Information Systems/.test(text) && /Bilim-Innovation/.test(text);
+  return { ok, detail: `Education top=${Math.round(top)}px; KBTU, major and lyceum present=${ok}` };
+});
+
+await check('C-33', 'Subjects: five subjects, each with a non-empty description, and no grades or GPA anywhere on the page', async () => {
+  const { context, page } = await openPage();
+  await page.goto(base + '/');
+  const items = await page.$$eval('[data-section="subjects"] .subjects__item', (els) => els.map((e) => [e.querySelector('dt').textContent.trim(), e.querySelector('dd').textContent.trim()]));
+  const body = await page.evaluate(() => document.body.innerText);
+  await context.close();
+  const gradeLike = /\bGPA\b|\bgrade:\s*[A-F]\b|\b[A-F][+-]?\s*\(\d{2,3}\s*%\)|\b\d{2,3}\s*\/\s*100\b/i.test(body);
+  const ok = items.length === 5 && items.every(([n, d]) => n && d.length > 20) && !gradeLike;
+  return { ok, detail: `${items.length} subjects; grade-like text found=${gradeLike}` };
+});
+
+await check('C-34', 'Projects: every card shows a name, a stack and a description; every link on the page is https:, mailto: or same-page', async () => {
+  const { context, page } = await openPage();
+  await page.goto(base + '/');
+  const cards = await page.$$eval('[data-section="projects"] .card', (els) => els.map((e) => [e.querySelector('.card__title')?.textContent.trim(), e.querySelector('.card__stack')?.textContent.trim(), e.querySelector('p:not(.card__stack)')?.textContent.trim()]));
+  const links = await page.$$eval('a[href]', (els) => els.map((a) => a.getAttribute('href')));
+  await context.close();
+  const badLinks = links.filter((h) => !/^(https:|mailto:|#)/.test(h));
+  const ok = cards.length === 3 && cards.every((c) => c.every((v) => v && v.length > 1)) && badLinks.length === 0;
+  return { ok, detail: `${cards.length} cards; links checked=${links.length}; other links: ${badLinks.join(', ') || 'none'}` };
+});
+
+await check('C-35', 'Privacy statement in kk, ru and en mentions cookies, localStorage and the hosting provider', async () => {
+  const { context, page } = await openPage();
+  await page.goto(base + '/');
+  const problems = [];
+  for (const lang of LANGS) {
+    await page.click(`[data-testid="lang-${lang}"]`);
+    const text = await page.textContent('[data-section="privacy"] p');
+    ['cookie', 'localStorage', 'InfinityFree'].forEach((w) => { if (!text.includes(w)) problems.push(`${lang}: no "${w}"`); });
+  }
+  await context.close();
+  return { ok: problems.length === 0, detail: problems.join(', ') || 'all three languages' };
+});
+
 await browser.close();
 if (server) server.close();
 
