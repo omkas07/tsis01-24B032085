@@ -122,7 +122,7 @@ def main():
     s = slide_with_title(prs, "Testing", 5)
     bullets(s, [
         "tests/check_site.mjs: Playwright + html-validate, 35 checks C-01 … C-35",
-        "Last local run: 34 passed, 1 failed (C-08: draft plans still marked TODO, on purpose)",
+        "Last local run: 35 passed, 0 failed (C-08 passed once the plans text was confirmed)",
         "tests.csv: 31 tests, every acceptance criterion AC-01 … AC-13 covered",
         "Deployed-site, other-browser and manual tests: left empty until really run (TODO(Omar))",
         "8 defects recorded with fixes, e.g. lost click on Send, header overlap, a false PASS in a test",
