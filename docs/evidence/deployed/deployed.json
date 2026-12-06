@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-06T16:34:44.860Z",
+  "target": "https://24b032085.infinityfreeapp.com",
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "id": "C-01",
+      "name": "Every page has <meta charset=\"utf-8\">, a viewport meta tag and a non-empty <title>",
+      "result": "PASS",
+      "detail": "2 pages"
+    },
+    {
+      "id": "C-02",
+      "name": "No http:// anywhere in src/ (no insecure assets or links)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-03",
+      "name": "Every local href/src in every page points to an existing file",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-04",
+      "name": "kk, ru and en dictionaries have exactly the same keys, and no value is empty",
+      "result": "PASS",
+      "detail": "103 keys per language"
+    },
+    {
+      "id": "C-05",
+      "name": "Every data-i18n / data-i18n-attr key used in the pages exists in the dictionary",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-06",
+      "name": "Kazakh text uses Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і)",
+      "result": "PASS",
+      "detail": "present: ә ғ қ ң ө ұ ү і; not used: һ"
+    },
+    {
+      "id": "C-07",
+      "name": "No secrets, phone numbers or private identifiers in src/",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-08",
+      "name": "No placeholder text in src/ (lorem ipsum, TODO, TBD, FIXME)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-31",
+      "name": "Every page sets a strict Content-Security-Policy (self only, no inline script, no plugins)",
+      "result": "PASS",
+      "detail": "2 pages"
+    },
+    {
+      "id": "C-09",
+      "name": "lang-kk / lang-ru / lang-en buttons are visible on every page (desktop and 375 px); menu button has data-testid=\"menu\"",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-10",
+      "name": "All 8 data-section blocks exist exactly once on the main page",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-11",
+      "name": "Clicking lang-ru sets <html lang=\"ru\"> and every text, title, meta description, aria-label and alt to ru",
+      "result": "PASS",
+      "detail": "html lang=ru; title ok=true; mismatches=0"
+    },
+    {
+      "id": "C-12",
+      "name": "Clicking lang-kk sets <html lang=\"kk\"> and every text, title, meta description, aria-label and alt to kk",
+      "result": "PASS",
+      "detail": "html lang=kk; title ok=true; mismatches=0"
+    },
+    {
+      "id": "C-13",
+      "name": "Clicking lang-en sets <html lang=\"en\"> and every text, title, meta description, aria-label and alt to en",
+      "result": "PASS",
+      "detail": "html lang=en; title ok=true; mismatches=0"
+    },
+    {
+      "id": "C-14",
+      "name": "Language choice survives a reload (localStorage)",
+      "result": "PASS",
+      "detail": "after reload html lang=kk, stored=kk"
+    },
+    {
+      "id": "C-15",
+      "name": "?lang=ru opens in Russian; ?lang=xx falls back to English",
+      "result": "PASS",
+      "detail": "?lang=ru→ru; ?lang=xx→en; URL after switching to kk: /?lang=kk"
+    },
+    {
+      "id": "C-16",
+      "name": "Site still works when localStorage throws (blocked storage)",
+      "result": "PASS",
+      "detail": "html lang=ru; page errors=0"
+    },
+    {
+      "id": "C-17",
+      "name": "No horizontal scrolling at 375 px and 320 px in all three languages (menu closed and open)",
+      "result": "PASS",
+      "detail": "scrollWidth = clientWidth everywhere"
+    },
+    {
+      "id": "C-18",
+      "name": "Mobile menu: opens, jumping to Projects closes it and scrolls there; Escape closes it",
+      "result": "PASS",
+      "detail": "open=true, after link=false, Projects top=68px, after Esc=false"
+    },
+    {
+      "id": "C-19",
+      "name": "Every <img> has a non-empty alt text, translated in every language",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-20",
+      "name": "Keyboard: first Tab focuses the skip link; focused controls show an outline",
+      "result": "PASS",
+      "detail": "first focus: .skip-link; without outline: none"
+    },
+    {
+      "id": "C-21",
+      "name": "Contact form: empty submit shows errors in the current language and does not open email; errors re-translate",
+      "result": "PASS",
+      "detail": "ru errors ok=true, kk after switch ok=true, mailto opened=false"
+    },
+    {
+      "id": "C-22",
+      "name": "Contact form: invalid email is rejected; valid input builds the expected mailto link",
+      "result": "PASS",
+      "detail": "email error shown=true; mailto matches=true"
+    },
+    {
+      "id": "C-23",
+      "name": "Missing URL returns the 404 page (status 404) with working assets, link home and language switch",
+      "result": "PASS",
+      "detail": "status=404, h1=\"Страница не найдена\", css=true, errors=0"
+    },
+    {
+      "id": "C-24",
+      "name": "With JavaScript disabled, all 8 sections show English text and the nav links stay reachable on mobile",
+      "result": "PASS",
+      "detail": "chars per section: 358/153/735/846/382/192/263/419; nav visible=true"
+    },
+    {
+      "id": "C-25",
+      "name": "No third-party requests and total transfer under 150 KB",
+      "result": "PASS",
+      "detail": "50.6 KB; external: none"
+    },
+    {
+      "id": "C-26",
+      "name": "No JavaScript errors, console errors or failed requests on load and language switches",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-27",
+      "name": "Text contrast is at least 4.5:1 for body text, muted text, links and buttons (light and dark themes)",
+      "result": "PASS",
+      "detail": "all ≥ 4.5"
+    },
+    {
+      "id": "C-28",
+      "name": "Reduced motion: no animation or smooth scrolling when prefers-reduced-motion is set",
+      "result": "PASS",
+      "detail": "reduce: animation=none, scroll=auto; no-preference: animation=fade-in"
+    },
+    {
+      "id": "C-29",
+      "name": "Header: logo, name, nav links, language and menu buttons do not overlap at 1280, 1024, 960 and 768 px in kk, ru and en",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C-32",
+      "name": "Choosing Education in the nav scrolls to it; it shows KBTU, Information Systems and the Bilim-Innovation lyceum",
+      "result": "PASS",
+      "detail": "Education top=68px; KBTU, major and lyceum present=true"
+    },
+    {
+      "id": "C-33",
+      "name": "Subjects: five subjects, each with a non-empty description, and no grades or GPA anywhere on the page",
+      "result": "PASS",
+      "detail": "5 subjects; grade-like text found=false"
+    },
+    {
+      "id": "C-34",
+      "name": "Projects: every card shows a name, a stack and a description; every link on the page is https:, mailto: or same-page",
+      "result": "PASS",
+      "detail": "3 cards; links checked=12; other links: none"
+    },
+    {
+      "id": "C-35",
+      "name": "Privacy statement in kk, ru and en mentions cookies, localStorage and the hosting provider",
+      "result": "PASS",
+      "detail": "all three languages"
+    },
+    {
+      "id": "C-30",
+      "name": "HTML validates with html-validate (recommended rules)",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}
