@@ -117,7 +117,7 @@ Manual testing with another person has **not happened yet**. Omar runs it after 
   - Input is never inserted as HTML: only `textContent` is used, and `innerHTML` and `eval` do not appear in the code.
   - Input is only URL-encoded into a `mailto:` link (C-21, C-22).
   - Because nothing is sent to a server, there is no server-side input to attack.
-- **Content-Security-Policy:** a meta CSP allows only same-origin files, with no inline scripts, `eval` or plugins (C-31). `.htaccess` adds `nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy` when the host supports `mod_headers`.
+- **Content-Security-Policy:** a meta CSP allows only same-origin files, with no inline scripts, `eval` or plugins (C-31). `.htaccess` adds `nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy` when the host supports `mod_headers`. On InfinityFree these headers were not applied (checked on the live site, `06_deployment.md` H-07), so on the hosted site only the meta CSP and meta referrer policy are in effect.
 - **Secrets:** the site has no API keys, tokens or passwords, because it has no backend. C-07 scans `src/` for credential assignments, phone numbers and the student ID. Hosting and GitHub passwords are never written into the repository. The git history check before tagging is in the final self-check.
 - **Authentication:** none (`has_auth: false`). There is no private content, so a login would only add risk. The course gives no credit for cosmetic logins, and a real one would need a backend, which the free static setup does not have.
 - **Graceful failure:**

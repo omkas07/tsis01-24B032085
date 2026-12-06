@@ -65,7 +65,7 @@ Each check matches a test in `tests.csv`. Write PASS or FAIL in `tests.csv` only
 | H-04 | The language buttons work and the choice survives a reload | Click kk, ru and en, then reload | T-30 | Automated part PASS on the live site (checks C-11 to C-15, 2026-12-06); by hand in a normal browser: TODO(Omar) |
 | H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | TODO(Omar) |
 | H-06 | A missing page shows the 404 page | Open `https://24b032085.infinityfreeapp.com/no-such-page` | T-28 | PASS (2026-12-06): status 404, styled 404 page, language switch works (check C-23) |
-| H-07 | Security headers are sent (if the host supports them) | Response headers of the home page in the test browser | T-29 | Not present (2026-12-06): only `server: openresty` was returned. TODO(Omar): confirm `.htaccess` is in `htdocs`; if it is, the host does not apply these headers (limitation below) |
+| H-07 | Security headers are sent (if the host supports them) | Response headers of the home page in the test browser | T-29 | FAIL (2026-12-06): only `server: openresty` was returned although `.htaccess` is in `htdocs` (confirmed by Omar). The free host does not apply these headers; recorded as a limitation below |
 | H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | TODO(Omar) |
 | H-09 | Another person can complete the tasks in `04_testing.md` (manual testing) | Follow the M-01 to M-06 template | T-31 | TODO(Omar) |
 
@@ -81,7 +81,7 @@ These come from the free plan and the way the site is built. Check InfinityFree'
   - The privacy statement says the host may set this cookie (review R-07).
 - **Resource limits:** the free plan limits daily hits, CPU time and number of files. The site is about 51 KB and makes no requests to other sites, so normal course traffic should stay well below the limits.
 - **Certificate:** the free subdomain uses the host's shared certificate, which the host issues and renews; a separate certificate cannot be requested for it. If it ever lapses, the site cannot be opened over HTTPS until the host renews it.
-- **Server headers not guaranteed:** whether `mod_headers` is active cannot be checked before deployment (H-07).
+- **No custom security headers:** the free host did not send the `nosniff`, `X-Frame-Options` and `Referrer-Policy` headers set in `.htaccess` (H-07, checked on 2026-12-06). The meta Content-Security-Policy and the meta referrer policy in the pages still apply; protection against framing is missing.
 - **No server-side email:** the site does not send mail itself. The contact form depends on the visitor having an email app set up. Visitors without one can copy the address shown in the contact section.
 - **Inactive accounts:** free hosting accounts can be suspended after a long time without visits. The full source is on GitHub at tag `v1.0`, so the site can be uploaded again.
 - **Subdomain:** the site runs on a shared free subdomain, not on a personal domain.
