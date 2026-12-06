@@ -45,7 +45,9 @@ The URL must start with `https://`. Copy it exactly into `submission.json` (`sit
 
 **Automated screenshots** taken by `tests/check_site.mjs --url` on the live site (headless Chromium, so no address bar) are in [`evidence/deployed/`](evidence/deployed/): for example `auto-lang-kk.png`, `auto-lang-ru.png`, `auto-mobile-menu-open.png`, `auto-404-ru.png`.
 
-**Manual screenshots**, TODO(Omar): save these into `docs/evidence/deployed/` and link them here.
+**Phone screenshots** by Omar (2026-12-06, iPhone, site opened from Telegram's in-app browser): [`phone-iphone-kk.png`](evidence/deployed/phone-iphone-kk.png), [`phone-iphone-ru.png`](evidence/deployed/phone-iphone-ru.png), [`phone-iphone-en.png`](evidence/deployed/phone-iphone-en.png). The address `24b032085.infinityfreeapp.com` is visible at the bottom.
+
+**Still to add**, TODO(Omar): a desktop screenshot with the padlock in the address bar, saved into `docs/evidence/deployed/`.
 
 - `deployed-desktop-en.png`: the deployed home page at desktop width, with the address bar showing `https://` and the padlock.
 - `deployed-mobile-kk.png`: the deployed site on a real phone, in Kazakh.
@@ -63,7 +65,7 @@ Each check matches a test in `tests.csv`. Write PASS or FAIL in `tests.csv` only
 | H-02 | `http://` redirects to `https://` | Open `http://<site>/`; the address bar must switch to `https://` | T-29 | PASS (2026-12-06): checked by Omar in his browser; `http://24b032085.infinityfreeapp.com` switched to `https://` (it could not be tested from the agent's cloud container, whose proxy does not pass plain `http://`) |
 | H-03 | All automated checks pass on the live site | `node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com` | T-28 | PASS (2026-12-06): 35 of 35, after the test passes the host's anti-bot check once (first run: 33 of 35, see T-28) |
 | H-04 | The language buttons work and the choice survives a reload | Click kk, ru and en, then reload | T-30 | Automated part PASS on the live site (checks C-11 to C-15, 2026-12-06); by hand in a normal browser: TODO(Omar) |
-| H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | TODO(Omar) |
+| H-05 | The mobile menu and layout work on a real phone | Open the site on a phone in Kazakh, open and close the menu | T-30 | Layout PASS (2026-12-06): Omar's iPhone, KK/RU/EN, no horizontal scroll (`evidence/deployed/phone-iphone-*.png`). Opening the menu on the phone was not captured: TODO(Omar) |
 | H-06 | A missing page shows the 404 page | Open `https://24b032085.infinityfreeapp.com/no-such-page` | T-28 | PASS (2026-12-06): status 404, styled 404 page, language switch works (check C-23) |
 | H-07 | Security headers are sent (if the host supports them) | Response headers of the home page in the test browser | T-29 | FAIL (2026-12-06): only `server: openresty` was returned although `.htaccess` is in `htdocs` (confirmed by Omar). The free host does not apply these headers; recorded as a limitation below |
 | H-08 | The contact form opens an email app with the message filled in | Fill in the form and press Send | T-31 | TODO(Omar) |

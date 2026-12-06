@@ -62,7 +62,7 @@ node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com  # the dep
 | AC | Test(s) in `tests.csv` | Automated check | Result |
 | --- | --- | --- | --- |
 | AC-01 | T-01 | C-11 | PASS |
-| AC-02 | T-02, T-30 | C-12 | PASS (local); deployed: TODO(Omar) |
+| AC-02 | T-02, T-30 | C-12 | PASS (local, deployed and on Omar's iPhone) |
 | AC-03 | T-03 | C-14 | PASS |
 | AC-04 | T-04 | C-15 | PASS |
 | AC-05 | T-05, T-06 | C-18, C-17 | PASS |
