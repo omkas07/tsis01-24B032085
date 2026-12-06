@@ -123,10 +123,12 @@ Changes after each supervision checkpoint are recorded in [`08_checkpoints.md`](
 | AC-09 | US-06 | Given the contact form with an empty name or an invalid email, When I press Send, Then an error message appears in the current language and no email is opened | medium | 2 |
 | AC-10 | US-06 | Given the contact form with valid fields, When I press Send, Then a mailto link to o_umirzakov@kbtu.kz is built with the subject and message filled in | medium | 2 |
 | **US-07** | FR-10 | As a privacy-aware visitor, I want to know what the site stores about me, so that I can trust it | high | 1 |
-| AC-11 | US-07 | Given the Privacy section, When I read it, Then it states that the site uses no cookies or analytics and stores only the language choice | high | 1 |
+| AC-11 | US-07 | Given the Privacy section, When I read it, Then it states that the site itself sets no cookies or analytics, stores only the language choice and mentions the hosting provider's security cookie | high | 1 |
 | **US-08** | FR-12 | As a visitor who followed a broken link, I want a clear error page, so that I can get back to the site | low | 2 |
 | AC-12 | US-08 | Given the deployed site, When I open a URL that does not exist, Then the 404 page is shown with a link back to the home page | low | 2 |
 | **US-09** | FR-11 | As a keyboard-only user, I want to reach every link and button with the Tab key, so that I can use the site without a mouse | high | 1 |
 | AC-13 | US-09 | Given a freshly loaded page, When I press Tab, Then the first focused element is a skip link and every focused control has a visible outline | high | 1 |
 
 Totals: 12 FR, 8 NFR, 9 US, 13 AC; every user story has at least one acceptance criterion.
+
+**Change log.** AC-11 was reworded during the review (finding R-07 in `05_ai_review.md`): InfinityFree's anti-bot system can set its own cookie, so the site can only promise that *it* sets none.

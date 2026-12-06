@@ -38,6 +38,6 @@ AC-07,AC,US-04,"Given the Subjects section, When I read it, Then each subject ha
 AC-08,AC,US-05,"Given the Projects section, When I read it, Then each project shows its name, stack and description, and every link uses HTTPS",high,1
 AC-09,AC,US-06,"Given the contact form with an empty name or an invalid email, When I press Send, Then an error message appears in the current language and no email is opened",medium,2
 AC-10,AC,US-06,"Given the contact form with valid fields, When I press Send, Then a mailto link to o_umirzakov@kbtu.kz is built with the subject and message filled in",medium,2
-AC-11,AC,US-07,"Given the Privacy section, When I read it, Then it states that the site uses no cookies or analytics and stores only the language choice",high,1
+AC-11,AC,US-07,"Given the Privacy section, When I read it, Then it states that the site itself sets no cookies or analytics, stores only the language choice and mentions the hosting provider's security cookie",high,1
 AC-12,AC,US-08,"Given the deployed site, When I open a URL that does not exist, Then the 404 page is shown with a link back to the home page",low,2
 AC-13,AC,US-09,"Given a freshly loaded page, When I press Tab, Then the first focused element is a skip link and every focused control has a visible outline",high,1

@@ -96,7 +96,7 @@ window.I18N = {
     'contact.text': 'The easiest way to reach me is by email:',
 
     'privacy.title': 'Privacy',
-    'privacy.text': 'This site uses no cookies, analytics or trackers. It stores only your language choice in your browser (localStorage), and you can clear it at any time. The contact form does not send or store your data: it only opens your own email app. No phone number, address or grades are published here.',
+    'privacy.text': 'This site itself sets no cookies and uses no analytics or trackers. It stores only your language choice in your browser (localStorage), and you can clear it at any time. The free hosting provider, InfinityFree, may set a technical cookie to protect the server from bots. The contact form does not send or store your data: it only opens your own email app. No phone number, address or grades are published here.',
 
     'form.title': 'Or write a message here',
     'form.hint': 'The form does not send or store anything itself: it opens your own email app with the message ready to send.',
@@ -214,7 +214,7 @@ window.I18N = {
     'contact.text': 'Проще всего связаться со мной по электронной почте:',
 
     'privacy.title': 'Конфиденциальность',
-    'privacy.text': 'Сайт не использует cookie, аналитику и трекеры. В вашем браузере (localStorage) сохраняется только выбранный язык, и его можно удалить в любой момент. Форма связи не отправляет и не хранит ваши данные: она только открывает ваше почтовое приложение. Номер телефона, адрес и оценки здесь не публикуются.',
+    'privacy.text': 'Сам сайт не устанавливает cookie и не использует аналитику или трекеры. В вашем браузере (localStorage) сохраняется только выбранный язык, и его можно удалить в любой момент. Бесплатный хостинг InfinityFree может установить технический cookie для защиты сервера от ботов. Форма связи не отправляет и не хранит ваши данные: она только открывает ваше почтовое приложение. Номер телефона, адрес и оценки здесь не публикуются.',
 
     'form.title': 'Или напишите сообщение здесь',
     'form.hint': 'Форма сама ничего не отправляет и не хранит: она открывает ваше почтовое приложение с готовым письмом.',
@@ -332,7 +332,7 @@ window.I18N = {
     'contact.text': 'Менімен электрондық пошта арқылы байланысу оңай:',
 
     'privacy.title': 'Құпиялылық',
-    'privacy.text': 'Сайт cookie файлдарын, аналитиканы және трекерлерді қолданбайды. Браузеріңізде (localStorage) тек таңдалған тіл сақталады, оны кез келген уақытта өшіруге болады. Байланыс формасы деректеріңізді жібермейді және сақтамайды: ол тек сіздің пошта қосымшаңызды ашады. Мұнда телефон нөмірі, мекенжай және бағалар жарияланбайды.',
+    'privacy.text': 'Сайттың өзі cookie файлдарын орнатпайды, аналитика мен трекерлерді қолданбайды. Браузеріңізде (localStorage) тек таңдалған тіл сақталады, оны кез келген уақытта өшіруге болады. Тегін InfinityFree хостингі серверді боттардан қорғау үшін техникалық cookie орнатуы мүмкін. Байланыс формасы деректеріңізді жібермейді және сақтамайды: ол тек сіздің пошта қосымшаңызды ашады. Мұнда телефон нөмірі, мекенжай және бағалар жарияланбайды.',
 
     'form.title': 'Немесе хабарламаны осында жазыңыз',
     'form.hint': 'Форма өзі ештеңе жібермейді және сақтамайды: ол дайын хатпен сіздің пошта қосымшаңызды ашады.',
