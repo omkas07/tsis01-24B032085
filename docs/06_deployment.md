@@ -47,7 +47,7 @@ The URL must start with `https://`. Copy it exactly into `submission.json` (`sit
 
 **Phone screenshots** by Omar (2026-12-06, iPhone, site opened from Telegram's in-app browser): [`phone-iphone-kk.png`](evidence/deployed/phone-iphone-kk.png), [`phone-iphone-ru.png`](evidence/deployed/phone-iphone-ru.png), [`phone-iphone-en.png`](evidence/deployed/phone-iphone-en.png). The address `24b032085.infinityfreeapp.com` is visible at the bottom.
 
-**Still to add**, TODO(Omar): a desktop screenshot with the padlock in the address bar, saved into `docs/evidence/deployed/`.
+**Desktop address bar** by Omar (2026-12-06): [`desktop-https-padlock.png`](evidence/deployed/desktop-https-padlock.png) shows `https://24b032085.infinityfreeapp.com` with the padlock (cropped to the address bar).
 
 - `deployed-desktop-en.png`: the deployed home page at desktop width, with the address bar showing `https://` and the padlock.
 - `deployed-mobile-kk.png`: the deployed site on a real phone, in Kazakh.
@@ -61,7 +61,7 @@ Each check matches a test in `tests.csv`. Write PASS or FAIL in `tests.csv` only
 
 | # | Check | How | Test | Result |
 | --- | --- | --- | --- | --- |
-| H-01 | The site opens over HTTPS with a valid certificate | `curl -v https://24b032085.infinityfreeapp.com/` (certificate chain checked) and Chromium in the test run | T-29 | PASS (2026-12-06): certificate issued by ZeroSSL ECC DV SSL CA 2, verified; padlock screenshot TODO(Omar) |
+| H-01 | The site opens over HTTPS with a valid certificate | `curl -v https://24b032085.infinityfreeapp.com/` (certificate chain checked) and Chromium in the test run | T-29 | PASS (2026-12-06): certificate issued by ZeroSSL ECC DV SSL CA 2, verified; padlock in Omar's desktop browser (`evidence/deployed/desktop-https-padlock.png`) |
 | H-02 | `http://` redirects to `https://` | Open `http://<site>/`; the address bar must switch to `https://` | T-29 | PASS (2026-12-06): checked by Omar in his browser; `http://24b032085.infinityfreeapp.com` switched to `https://` (it could not be tested from the agent's cloud container, whose proxy does not pass plain `http://`) |
 | H-03 | All automated checks pass on the live site | `node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com` | T-28 | PASS (2026-12-06): 35 of 35, after the test passes the host's anti-bot check once (first run: 33 of 35, see T-28) |
 | H-04 | The language buttons work and the choice survives a reload | Click kk, ru and en, then reload | T-30 | Automated part PASS on the live site (checks C-11 to C-15, 2026-12-06); by hand in a normal browser: TODO(Omar) |
