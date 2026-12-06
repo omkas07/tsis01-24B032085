@@ -89,7 +89,6 @@ window.I18N = {
     'proj.quiz.desc': 'Client side of a quiz portal, built with Angular 17.',
 
     'plans.title': 'Plans',
-    // TODO(Omar): confirm — draft plans, replace with your real plans in all three languages.
     'plans.text': 'Finish my Information Systems degree at KBTU and keep growing as a backend and AI engineer: build reliable Python services, learn system design and bring AI features into real products.',
 
     'contact.title': 'Contact',
@@ -207,7 +206,6 @@ window.I18N = {
     'proj.quiz.desc': 'Клиентская часть портала с тестами на Angular 17.',
 
     'plans.title': 'Планы',
-    // TODO(Omar): confirm — draft plans, replace with your real plans in all three languages.
     'plans.text': 'Окончить КБТУ по направлению «Информационные системы» и расти как бэкенд- и ИИ-инженер: создавать надёжные сервисы на Python, изучать проектирование систем и внедрять ИИ в реальные продукты.',
 
     'contact.title': 'Контакты',
@@ -325,7 +323,6 @@ window.I18N = {
     'proj.quiz.desc': 'Angular 17 негізінде жасалған тест порталының клиенттік бөлігі.',
 
     'plans.title': 'Жоспарлар',
-    // TODO(Omar): confirm — draft plans, replace with your real plans in all three languages.
     'plans.text': 'ҚБТУ-да «Ақпараттық жүйелер» мамандығын бітіріп, бэкенд және ЖИ инженері ретінде дамуды жалғастыру: Python тілінде сенімді сервистер жасау, жүйелерді жобалауды үйрену және ЖИ мүмкіндіктерін нақты өнімдерге енгізу.',
 
     'contact.title': 'Байланыс',
