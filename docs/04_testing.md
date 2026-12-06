@@ -79,8 +79,8 @@ node tests/check_site.mjs --url https://24b032085.infinityfreeapp.com  # the dep
 
 Manual test with another person on the deployed site, 2026-12-06. The tester wrote down what they did; Omar passed the text on, and it is summarised here without additions. Omar did not help during the test.
 
-- **Tester:** another person, not the author. TODO(Omar): add a first name or "classmate" (no surname), with their permission.
-- **Date and device:** 2026-12-06; device TODO(Omar): not stated in the tester's notes.
+- **Tester:** a classmate of Omar (no name published).
+- **Date and device:** 2026-12-06; iPhone.
 - **Method:** the tester used the deployed site <https://24b032085.infinityfreeapp.com/> and did the six tasks below without help.
 
 | # | Task for the tester | Success? | Notes (from the tester's report) |
